@@ -1749,7 +1749,7 @@ const POSITION_LIMIT_ADDITIONS = {
   DM: { '決定力': 331, 'キック力': 331, '冷静さ': 343, 'ショートパス': 355, 'ロングパス': 355, 'キック精度': 355, 'パス精度': 355, '突破力': 331, 'キープ力': 331, 'キープ': 331, 'ボールタッチ': 331, 'タックル': 355, 'パスカット': 343, 'マーク': 343, 'ジャンプ': 331, 'コンタクト': 343, 'スタミナ': 355, '走力': 331, '敏捷性': 331 },
   FB: { '決定力': 319, 'キック力': 319, '冷静さ': 319, 'ショートパス': 343, 'ロングパス': 343, 'キック精度': 343, 'パス精度': 343, '突破力': 331, 'キープ力': 331, 'キープ': 331, 'ボールタッチ': 331, 'タックル': 355, 'パスカット': 355, 'マーク': 355, 'ジャンプ': 331, 'コンタクト': 343, 'スタミナ': 355, '走力': 355, '敏捷性': 355 },
   CB: { '決定力': 319, 'キック力': 319, '冷静さ': 319, 'ショートパス': 343, 'ロングパス': 343, 'キック精度': 343, 'パス精度': 343, '突破力': 331, 'キープ力': 331, 'キープ': 331, 'ボールタッチ': 331, 'タックル': 355, 'パスカット': 355, 'マーク': 355, 'ジャンプ': 355, 'コンタクト': 355, 'スタミナ': 343, '走力': 343, '敏捷性': 343 },
-  GK: { '決定力': 307, 'キック力': 307, '冷静さ': 307, 'ショートパス': 355, 'ロングパス': 355, 'キック精度': 355, 'パス精度': 355, '突破力': 307, 'キープ力': 307, 'キープ': 307, 'ボールタッチ': 307, 'セービング': 355, '反応速度': 355, '1VS1': 355, 'ジャンプ': 355, 'コンタクト': 355, 'スタミナ': 343, '走力': 331, '敏捷性': 331 }
+  GK: { '決定力': 307, 'キック力': 307, '冷静さ': 307, 'ショートパス': 355, 'ロングパス': 355, 'キック精度': 355, 'パス精度': 355, '突破力': 307, 'キープ力': 307, 'キープ': 307, 'ボールタッチ': 307, 'セービング': 355, '反応速度': 355, '1対1': 355, 'ジャンプ': 355, 'コンタクト': 355, 'スタミナ': 343, '走力': 331, '敏捷性': 331 }
 };
 
 function getPositionGroup(pos) {
@@ -1770,7 +1770,7 @@ const STAT_MAP = {
   'ショートパス': ['pass', 'shortPass'], 'ロングパス': ['pass', 'longPass'], 'キック精度': ['pass', 'accuracy'], 'パス精度': ['pass', 'accuracy'],
   '突破力': ['dribble', 'breakout'], 'キープ力': ['dribble', 'keeping'], 'キープ': ['dribble', 'keeping'], 'ボールタッチ': ['dribble', 'ballTouch'],
   'タックル': ['defense', 'tackle'], 'パスカット': ['defense', 'interception'], 'マーク': ['defense', 'marking'],
-  'セービング': ['defense', 'save'], '反応速度': ['defense', 'interception'], '1VS1': ['defense', 'marking'],
+  'セービング': ['defense', 'save'], '反応速度': ['defense', 'interception'], '1対1': ['defense', 'marking'],
   'ジャンプ': ['physical', 'jumping'], 'コンタクト': ['physical', 'contact'], 'スタミナ': ['physical', 'stamina'],
   '走力': ['speed', 'running'], '敏捷性': ['speed', 'agility']
 };
@@ -1824,7 +1824,7 @@ function optimizeSpecialCardSlots(player, officialCards, options = {}) {
   const additions = POSITION_LIMIT_ADDITIONS[group] || POSITION_LIMIT_ADDITIONS['CF'];
   const isGK = group === 'GK' || player.category === 'GK';
   const canonicalStats = isGK
-    ? ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'セービング', '反応速度', '1VS1', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性']
+    ? ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'セービング', '反応速度', '1対1', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性']
     : ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'タックル', 'パスカット', 'マーク', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性'];
 
   const playerLimits = {};
@@ -1887,7 +1887,7 @@ function optimizeSpecialCardSlots(player, officialCards, options = {}) {
     const effectiveCardMult = bonusMult * conditionMultiplier;
     const boostMap = {};
     Object.entries(stageStats).forEach(([stName, val]) => {
-      const canonicalName = stName === 'パス精度' ? 'キック精度' : (stName === 'キープ' ? 'キープ力' : stName);
+      const canonicalName = stName === 'パス精度' ? 'キック精度' : (stName === 'キープ' ? 'キープ力' : (stName === '1VS1' ? '1対1' : stName));
       boostMap[canonicalName] = floor1Decimal(val * effectiveCardMult);
     });
     cardBoostMaps.set(card.id, boostMap);
@@ -1916,7 +1916,7 @@ function optimizeSpecialCardSlots(player, officialCards, options = {}) {
       if (targetGoal === 'shoot' && ['決定力', 'キック力', '冷静さ'].includes(stName)) weight = 3.0;
       else if (targetGoal === 'pass' && ['ショートパス', 'ロングパス', 'キック精度'].includes(stName)) weight = 3.0;
       else if (targetGoal === 'dribble' && ['突破力', 'キープ力', 'ボールタッチ'].includes(stName)) weight = 3.0;
-      else if (targetGoal === 'defense' && ['タックル', 'パスカット', 'マーク', 'セービング', '反応速度', '1VS1'].includes(stName)) weight = 3.0;
+      else if (targetGoal === 'defense' && ['タックル', 'パスカット', 'マーク', 'セービング', '反応速度', '1対1'].includes(stName)) weight = 3.0;
       else if (targetGoal === 'physical' && ['ジャンプ', 'コンタクト', 'スタミナ'].includes(stName)) weight = 3.0;
       else if (targetGoal === 'speed' && ['走力', '敏捷性'].includes(stName)) weight = 3.0;
 
@@ -7703,7 +7703,7 @@ function PlayerDetailModal({ player, onClose, onCompareToggle, isCompared }) {
       key: 'defense', catName: 'DEF', label: isGK ? 'GK能力 (DEF)' : 'ディフェンス (DEF)', items: [
         { name: isGK ? 'セービング' : 'タックル', val: adjustedPlayer.detailStats?.defense?.tackle || 0 },
         { name: isGK ? '反応速度' : 'パスカット', val: adjustedPlayer.detailStats?.defense?.interception || 0 },
-        { name: isGK ? '1VS1' : 'マーク', val: adjustedPlayer.detailStats?.defense?.marking || 0 }
+        { name: isGK ? '1対1' : 'マーク', val: adjustedPlayer.detailStats?.defense?.marking || 0 }
       ]
     },
     {
@@ -8138,7 +8138,7 @@ function PlayerCompareModal({ compareList, onClose, onRemove, onClearAll }) {
       details: [
         { subKey: 'tackle', label: 'タックル', gkLabel: 'セービング' },
         { subKey: 'interception', label: 'パスカット', gkLabel: '反応速度' },
-        { subKey: 'marking', label: 'マーク', gkLabel: '1VS1' }
+        { subKey: 'marking', label: 'マーク', gkLabel: '1対1' }
       ]
     },
     {
@@ -8657,7 +8657,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
       pass: ['ショートパス', 'ロングパス', 'キック精度'],
       dribble: ['突破力', 'キープ力', 'ボールタッチ'],
       defense: (player && (player.mainPosition === 'GK' || player.category === 'GK'))
-        ? ['セービング', '反応速度', '1VS1']
+        ? ['セービング', '反応速度', '1対1']
         : ['タックル', 'パスカット', 'マーク'],
       physical: ['ジャンプ', 'コンタクト', 'スタミナ'],
       speed: ['走力', '敏捷性']
@@ -8689,7 +8689,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
     if (!currentPlayer) return [];
     const isGK = currentPlayer.mainPosition === 'GK' || currentPlayer.category === 'GK';
     return isGK
-      ? ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'セービング', '反応速度', '1VS1', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性']
+      ? ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'セービング', '反応速度', '1対1', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性']
       : ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'タックル', 'パスカット', 'マーク', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性'];
   }, [currentPlayer]);
 
@@ -8700,7 +8700,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
   const conditionMultiplier = CONDITION_MULTIPLIERS[simPlayerCondition] || 1.0;
 
   const calculateBoostedPlayer = useCallback((p, currentSlots) => {
-    if (!p) return { boostedPlayer: null, totalGain: 0, percentGain: 0, catGainMap: {}, catBaseMap: {}, statDetailGains: {}, boostedOverall: 80 };
+    if (!p) return { boostedPlayer: null, totalGain: 0, rawTotalGain: 0, overflowTotal: 0, percentGain: 0, catGainMap: {}, catBaseMap: {}, statDetailGains: {}, rawStatDetailGains: {}, boostedOverall: 80 };
 
     const categories = ['shoot', 'pass', 'dribble', 'defense', 'physical', 'speed'];
     const catBaseMap = {};
@@ -8708,14 +8708,12 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
       catBaseMap[cat] = getCategoryTotal(p, cat) || 100;
     });
 
-    const statDetailGains = {};
-    const catGainMap = { shoot: 0, pass: 0, dribble: 0, defense: 0, physical: 0, speed: 0 };
+    const rawStatDetailGains = {};
 
-    // 各アクティブスロットのカード効果を加算
+    // 各アクティブスロットのカード効果を加算（表記揺れを正規化）
     currentSlots.forEach(s => {
       if (!s.active) return;
       const card = (officialCards && officialCards.find(c => c && c.id === s.cardId)) || (officialCards && officialCards[0]) || null;
-      if (!card) return null;
       if (!card) return;
 
       const stageStats = card.stages[s.stage] || card.stages['完凸'] || {};
@@ -8724,34 +8722,51 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
       const bonusMultiplier = calculateCardBonusMult(p, card);
       const effectiveCardMult = bonusMultiplier * conditionMultiplier;
 
-      Object.entries(stageStats).forEach(([statName, val]) => {
+      Object.entries(stageStats).forEach(([rawStatName, val]) => {
+        const statName = rawStatName === 'パス精度'
+          ? 'キック精度'
+          : rawStatName === 'キープ'
+            ? 'キープ力'
+            : rawStatName === '1VS1'
+              ? '1対1'
+              : rawStatName;
         const boostedVal = floor1Decimal(val * effectiveCardMult);
-        statDetailGains[statName] = floor1Decimal((statDetailGains[statName] || 0) + boostedVal);
-
-        // カテゴリマッピング
-        if (['決定力', 'キック力', '冷静さ'].includes(statName)) {
-          catGainMap.shoot = floor1Decimal(catGainMap.shoot + boostedVal);
-        } else if (['ショートパス', 'ロングパス', 'パス精度', 'キック精度'].includes(statName)) {
-          catGainMap.pass = floor1Decimal(catGainMap.pass + boostedVal);
-        } else if (['突破力', 'キープ力', 'キープ', 'ボールタッチ'].includes(statName)) {
-          catGainMap.dribble = floor1Decimal(catGainMap.dribble + boostedVal);
-        } else if (['タックル', 'パスカット', 'マーク', 'セービング', '反応速度', '1VS1'].includes(statName)) {
-          catGainMap.defense = floor1Decimal(catGainMap.defense + boostedVal);
-        } else if (['ジャンプ', 'コンタクト', 'スタミナ'].includes(statName)) {
-          catGainMap.physical = floor1Decimal(catGainMap.physical + boostedVal);
-        } else if (['走力', '敏捷性'].includes(statName)) {
-          catGainMap.speed = floor1Decimal(catGainMap.speed + boostedVal);
-        } else {
-          catGainMap.shoot = floor1Decimal(catGainMap.shoot + boostedVal * 0.5);
-          catGainMap.physical = floor1Decimal(catGainMap.physical + boostedVal * 0.5);
-        }
+        rawStatDetailGains[statName] = floor1Decimal((rawStatDetailGains[statName] || 0) + boostedVal);
       });
     });
 
+    // ポジション別成長限界(Cap)を適用して実効上昇値とカテゴリ加算を算出
+    const statDetailGains = {};
+    const catGainMap = { shoot: 0, pass: 0, dribble: 0, defense: 0, physical: 0, speed: 0 };
     let totalGain = 0;
-    Object.values(statDetailGains).forEach(v => { totalGain += v; });
-    totalGain = floor1Decimal(totalGain);
+    let rawTotalGain = 0;
 
+    Object.entries(rawStatDetailGains).forEach(([statName, rawGain]) => {
+      const addition = getPositionStatAddition(p.mainPosition, statName);
+      const effectiveGain = Math.min(rawGain, addition);
+      statDetailGains[statName] = effectiveGain;
+      rawTotalGain = floor1Decimal(rawTotalGain + rawGain);
+      totalGain = floor1Decimal(totalGain + effectiveGain);
+
+      if (['決定力', 'キック力', '冷静さ'].includes(statName)) {
+        catGainMap.shoot = floor1Decimal(catGainMap.shoot + effectiveGain);
+      } else if (['ショートパス', 'ロングパス', 'キック精度'].includes(statName)) {
+        catGainMap.pass = floor1Decimal(catGainMap.pass + effectiveGain);
+      } else if (['突破力', 'キープ力', 'ボールタッチ'].includes(statName)) {
+        catGainMap.dribble = floor1Decimal(catGainMap.dribble + effectiveGain);
+      } else if (['タックル', 'パスカット', 'マーク', 'セービング', '反応速度', '1対1'].includes(statName)) {
+        catGainMap.defense = floor1Decimal(catGainMap.defense + effectiveGain);
+      } else if (['ジャンプ', 'コンタクト', 'スタミナ'].includes(statName)) {
+        catGainMap.physical = floor1Decimal(catGainMap.physical + effectiveGain);
+      } else if (['走力', '敏捷性'].includes(statName)) {
+        catGainMap.speed = floor1Decimal(catGainMap.speed + effectiveGain);
+      } else {
+        catGainMap.shoot = floor1Decimal(catGainMap.shoot + effectiveGain * 0.5);
+        catGainMap.physical = floor1Decimal(catGainMap.physical + effectiveGain * 0.5);
+      }
+    });
+
+    const overflowTotal = floor1Decimal(Math.max(0, rawTotalGain - totalGain));
     const baseSum = Object.values(catBaseMap).reduce((a, b) => a + b, 0);
     const percentGain = baseSum > 0 ? floor1Decimal((totalGain / baseSum) * 100) : 0;
 
@@ -8774,17 +8789,17 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
         pass: {
           ショートパス: floor1Decimal((p.detailStats?.pass?.ショートパス || 100) + (statDetailGains['ショートパス'] || 0)),
           ロングパス: floor1Decimal((p.detailStats?.pass?.ロングパス || 100) + (statDetailGains['ロングパス'] || 0)),
-          キック精度: floor1Decimal((p.detailStats?.pass?.キック精度 || p.detailStats?.pass?.パス精度 || 100) + (statDetailGains['キック精度'] || statDetailGains['パス精度'] || 0))
+          キック精度: floor1Decimal((p.detailStats?.pass?.キック精度 || p.detailStats?.pass?.パス精度 || 100) + (statDetailGains['キック精度'] || 0))
         },
         dribble: {
           突破力: floor1Decimal((p.detailStats?.dribble?.突破力 || 100) + (statDetailGains['突破力'] || 0)),
-          キープ力: floor1Decimal((p.detailStats?.dribble?.キープ力 || p.detailStats?.dribble?.キープ || 100) + (statDetailGains['キープ力'] || statDetailGains['キープ'] || 0)),
+          キープ力: floor1Decimal((p.detailStats?.dribble?.キープ力 || p.detailStats?.dribble?.キープ || 100) + (statDetailGains['キープ力'] || 0)),
           ボールタッチ: floor1Decimal((p.detailStats?.dribble?.ボールタッチ || 100) + (statDetailGains['ボールタッチ'] || 0))
         },
         defense: {
           [p.mainPosition === 'GK' || p.category === 'GK' ? 'セービング' : 'タックル']: floor1Decimal((p.detailStats?.defense?.[p.mainPosition === 'GK' || p.category === 'GK' ? 'セービング' : 'タックル'] || 100) + (statDetailGains[p.mainPosition === 'GK' || p.category === 'GK' ? 'セービング' : 'タックル'] || 0)),
           [p.mainPosition === 'GK' || p.category === 'GK' ? '反応速度' : 'パスカット']: floor1Decimal((p.detailStats?.defense?.[p.mainPosition === 'GK' || p.category === 'GK' ? '反応速度' : 'パスカット'] || 100) + (statDetailGains[p.mainPosition === 'GK' || p.category === 'GK' ? '反応速度' : 'パスカット'] || 0)),
-          [p.mainPosition === 'GK' || p.category === 'GK' ? '1VS1' : 'マーク']: floor1Decimal((p.detailStats?.defense?.[p.mainPosition === 'GK' || p.category === 'GK' ? '1VS1' : 'マーク'] || 100) + (statDetailGains[p.mainPosition === 'GK' || p.category === 'GK' ? '1VS1' : 'マーク'] || 0))
+          [p.mainPosition === 'GK' || p.category === 'GK' ? '1対1' : 'マーク']: floor1Decimal((p.detailStats?.defense?.[p.mainPosition === 'GK' || p.category === 'GK' ? '1対1' : 'マーク'] || 100) + (statDetailGains[p.mainPosition === 'GK' || p.category === 'GK' ? '1対1' : 'マーク'] || 0))
         },
         physical: {
           ジャンプ: floor1Decimal((p.detailStats?.physical?.ジャンプ || 100) + (statDetailGains['ジャンプ'] || 0)),
@@ -8798,7 +8813,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
       }
     };
 
-    return { boostedPlayer, totalGain, percentGain, catGainMap, catBaseMap, statDetailGains, boostedOverall };
+    return { boostedPlayer, totalGain, rawTotalGain, overflowTotal, percentGain, catGainMap, catBaseMap, statDetailGains, rawStatDetailGains, boostedOverall };
   }, [officialCards, currentPlayer, conditionMultiplier]);
 
   // フィルタリング後の選手リスト
@@ -9243,7 +9258,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
       '決定力': 307, 'キック力': 307, '冷静さ': 307,
       'ショートパス': 355, 'ロングパス': 355, 'キック精度': 355,
       '突破力': 307, 'キープ力': 307, 'ボールタッチ': 307,
-      'セービング': 355, '反応速度': 355, '1VS1': 355,
+      'セービング': 355, '反応速度': 355, '1対1': 355,
       'ジャンプ': 355, 'コンタクト': 355, 'スタミナ': 343,
       '走力': 331, '敏捷性': 331
     }
@@ -9527,7 +9542,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
   }, [slotCalcResult]);
 
   const boostedTotalStats = useMemo(() => {
-    return baseTotalStats + (slotCalcResult ? slotCalcResult.totalGain : 0);
+    return floor1Decimal(baseTotalStats + (slotCalcResult ? slotCalcResult.totalGain : 0));
   }, [baseTotalStats, slotCalcResult]);
 
 
@@ -9960,7 +9975,13 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
                     +{slotCalcResult ? slotCalcResult.totalGain : 0}
                   </div>
                   <div className="text-[9px] text-slate-400 mt-0.5">
-                    装着カード補正分
+                    {slotCalcResult && slotCalcResult.overflowTotal > 0 ? (
+                      <span className="text-red-300 font-bold">
+                        上限超過 -{slotCalcResult.overflowTotal} カット (素: +{slotCalcResult.rawTotalGain})
+                      </span>
+                    ) : (
+                      <span>装着カード補正分</span>
+                    )}
                   </div>
                 </div>
                 <div className="bg-slate-950 p-3 rounded-2xl border border-amber-500/30 text-center shadow-inner">
@@ -10012,7 +10033,7 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[420px] overflow-y-auto pr-1">
                   {(currentPlayer ? (
                     (currentPlayer.mainPosition === 'GK' || currentPlayer.category === 'GK')
-                      ? ['セービング', '反応速度', '1VS1', 'ポジショニング', 'ハイボール', '飛び出し', 'ショートパス', 'ロングパス', 'キック精度', 'コンタクト', 'ジャンプ', 'スタミナ', '走力', '敏捷性']
+                      ? ['セービング', '反応速度', '1対1', 'ポジショニング', 'ハイボール', '飛び出し', 'ショートパス', 'ロングパス', 'キック精度', 'コンタクト', 'ジャンプ', 'スタミナ', '走力', '敏捷性']
                       : ['決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'タックル', 'パスカット', 'マーク', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性']
                   ) : [
                     '決定力', 'キック力', '冷静さ', 'ショートパス', 'ロングパス', 'キック精度', '突破力', 'キープ力', 'ボールタッチ', 'タックル', 'パスカット', 'マーク', 'ジャンプ', 'コンタクト', 'スタミナ', '走力', '敏捷性'
@@ -12732,7 +12753,7 @@ function CardCompareModal({ compareCardIds = [], officialCards = [], currentPlay
     let rawVal = Number(stageStats[statName]) || 0;
 
     if (rawVal === 0) {
-      if (statName === '1対1' || statName === '1VS1') rawVal = Number(stageStats['1対1']) || Number(stageStats['1VS1']) || 0;
+      if (statName === '1対1' || statName === '1対1') rawVal = Number(stageStats['1対1']) || Number(stageStats['1対1']) || 0;
       if (statName === 'キープ力' || statName === 'キープ') rawVal = Number(stageStats['キープ力']) || Number(stageStats['キープ']) || 0;
     }
 
@@ -12743,7 +12764,7 @@ function CardCompareModal({ compareCardIds = [], officialCards = [], currentPlay
       else if (statName === 'ディフェンス') rawVal = (Number(stageStats['タックル']) || 0) + (Number(stageStats['パスカット']) || 0) + (Number(stageStats['マーク']) || 0);
       else if (statName === 'フィジカル') rawVal = (Number(stageStats['ジャンプ']) || 0) + (Number(stageStats['コンタクト']) || 0) + (Number(stageStats['スタミナ']) || 0) + (Number(stageStats['メンタル']) || 0);
       else if (statName === 'スピード') rawVal = (Number(stageStats['走力']) || 0) + (Number(stageStats['敏捷性']) || 0);
-      else if (statName === 'GK能力') rawVal = (Number(stageStats['セービング']) || 0) + (Number(stageStats['反応速度']) || 0) + (Number(stageStats['1対1']) || 0) + (Number(stageStats['1VS1']) || 0) + (Number(stageStats['ポジショニング']) || 0) + (Number(stageStats['ハイボール']) || 0) + (Number(stageStats['飛び出し']) || 0);
+      else if (statName === 'GK能力') rawVal = (Number(stageStats['セービング']) || 0) + (Number(stageStats['反応速度']) || 0) + (Number(stageStats['1対1']) || 0) + (Number(stageStats['1対1']) || 0) + (Number(stageStats['ポジショニング']) || 0) + (Number(stageStats['ハイボール']) || 0) + (Number(stageStats['飛び出し']) || 0);
     }
 
     if (rawVal === 0) return { val: 0, rawVal: 0, isBoosted: false };
