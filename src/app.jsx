@@ -402,14 +402,14 @@ const AFFILIATE_ADS = [
   }
 ];
 
-// モーダル表示回数カウンター（詳細表示・比較表モーダルでの6回に1回の広告表示頻度制御用）
+// モーダル表示回数カウンター（詳細表示・比較表モーダルでの12回に1回の広告表示頻度制御用）
 let modalOpenCounter = 0;
 const checkModalAdFrequency = () => {
   modalOpenCounter += 1;
-  return (modalOpenCounter % 6 === 1);
+  return (modalOpenCounter % 12 === 1);
 };
 
-// スマホ通常画面の広告表示回数カウンター（2回に1回の広告表示頻度制御用）
+// スマホ通常画面の広告表示回数カウンター（4回に1回の広告表示頻度制御用）
 let mobileViewCounter = 0;
 
 function SideAdBanner({ position, isModal = false, showModalAd = true, refreshKey = null }) {
@@ -427,7 +427,7 @@ function SideAdBanner({ position, isModal = false, showModalAd = true, refreshKe
     setSidebarAds(shuffled.slice(0, maxCount));
     if (position === 'right' && !isModal) {
       mobileViewCounter += 1;
-      setShowNonModalMobileAd(mobileViewCounter % 2 === 1);
+      setShowNonModalMobileAd(mobileViewCounter % 4 === 1);
     }
   }, [position, refreshKey, isModal]);
 
@@ -521,7 +521,7 @@ function SideAdBanner({ position, isModal = false, showModalAd = true, refreshKe
     );
   }
 
-  // 右サイドバー：PC表示（左右2つずつ常時表示） ＋ スマホ・モバイル表示用 右側コンパクト固定広告（通常時2回に1回、モーダル時6回に1回表示）
+  // 右サイドバー：PC表示（左右2つずつ常時表示） ＋ スマホ・モバイル表示用 右側コンパクト固定広告（通常時4回に1回、モーダル時12回に1回表示）
   const shouldShowMobileAd = isModal ? showModalAd : showNonModalMobileAd;
   const mobileAds = visibleAds.slice(0, 2);
 
