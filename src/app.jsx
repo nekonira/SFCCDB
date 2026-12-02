@@ -183,6 +183,12 @@ const FlagIcon = ({ nationality, className = "w-4 h-3 inline-block object-cover 
 
 const YOUTUBE_VIDEOS = [
   {
+    "id": "2KflqUPDss4",
+    "title": "【引く前に見て】鬼強新特練カード徹底解説！ついに来た、金の飛び出しGKスキル【サカつく2026】ケイン、ノイアー、ルーク・ショー、リンデロフ",
+    "thumbnail": "https://i.ytimg.com/vi/2KflqUPDss4/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=2KflqUPDss4"
+  },
+  {
     "id": "SCxvnrdutXg",
     "title": "【緊急事態】4枚の特別練習カードが排出停止なります…【サカつく2026】",
     "thumbnail": "https://i.ytimg.com/vi/SCxvnrdutXg/hqdefault.jpg",
@@ -235,12 +241,6 @@ const YOUTUBE_VIDEOS = [
     "title": "【引く前に見て】大荒れフランスガチャ第三弾、徹底解説！正直、意味不明です【サカつく2026】ドゥエ、カンテ、ラクロワ、ジャカ",
     "thumbnail": "https://i.ytimg.com/vi/X2SiYM8HWWo/hqdefault.jpg",
     "url": "https://www.youtube.com/watch?v=X2SiYM8HWWo"
-  },
-  {
-    "id": "RlUJORIGmp8",
-    "title": "【環境最高数値】『レ・ブルー’26』最強人選&育成論 徹底解説【サカつく2026】フォメコン理論値、ネラッズーロとの比較、お勧めスキル構成、お勧め配置など",
-    "thumbnail": "https://i.ytimg.com/vi/RlUJORIGmp8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=RlUJORIGmp8"
   }
 ];
 
