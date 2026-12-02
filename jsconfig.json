@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "jsx": "react",
+    "checkJs": false
+  },
+  "include": [
+    "src/app.jsx",
+    "src/main.jsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

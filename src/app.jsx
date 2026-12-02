@@ -9322,10 +9322,11 @@ function TrainingSimulatorTab({ players, selectedPlayer, setSelectedPlayer, onGo
   };
 
   const renderCardSortIcon = (key) => {
-    if (cardSortConfig.key !== key) return <span className="text-slate-600 ml-1 font-normal">↕</span>;
-    return cardSortConfig.direction === 'asc' ?
-      <span className="text-amber-400 font-black ml-1">▲</span> :
-      <span className="text-amber-400 font-black ml-1">▼</span>;
+    if (cardSortConfig.key !== key) return (<span className="text-slate-600 ml-1 font-normal">↕</span>);
+    if (cardSortConfig.direction === 'asc') {
+      return (<span className="text-amber-400 font-black ml-1">▲</span>);
+    }
+    return (<span className="text-amber-400 font-black ml-1">▼</span>);
   };
 
   const filteredCards = useMemo(() => {
