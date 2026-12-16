@@ -183,6 +183,18 @@ const FlagIcon = ({ nationality, className = "w-4 h-3 inline-block object-cover 
 
 const YOUTUBE_VIDEOS = [
   {
+    "id": "fkpuoQ6T7no",
+    "title": "【完全網羅】最新アップデート情報を総まとめ Ver.3.0【サカつく2027】虹フォメコン8種追加、シナリオモード最新情報、バルセロナ配布、新ガチャラインナップ、新プレースタイル追加など",
+    "thumbnail": "https://i.ytimg.com/vi/fkpuoQ6T7no/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=fkpuoQ6T7no"
+  },
+  {
+    "id": "2KflqUPDss4",
+    "title": "【引く前に見て】鬼強新特練カード徹底解説！ついに来た、金の飛び出しGKスキル【サカつく2026】ケイン、ノイアー、ルーク・ショー、リンデロフ",
+    "thumbnail": "https://i.ytimg.com/vi/2KflqUPDss4/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=2KflqUPDss4"
+  },
+  {
     "id": "SCxvnrdutXg",
     "title": "【緊急事態】4枚の特別練習カードが排出停止なります…【サカつく2026】",
     "thumbnail": "https://i.ytimg.com/vi/SCxvnrdutXg/hqdefault.jpg",
@@ -229,18 +241,6 @@ const YOUTUBE_VIDEOS = [
     "title": "【完全網羅】最新アップデート情報を総まとめ Ver.2.4【サカつく2026】新フォメコン追加、新サカつくモード最新情報、WPS仕様変更、ポルトガルガチャ、限定特練カード、スカウト選手選抜登録など",
     "thumbnail": "https://i.ytimg.com/vi/dUVvYpkfBW8/hqdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dUVvYpkfBW8"
-  },
-  {
-    "id": "X2SiYM8HWWo",
-    "title": "【引く前に見て】大荒れフランスガチャ第三弾、徹底解説！正直、意味不明です【サカつく2026】ドゥエ、カンテ、ラクロワ、ジャカ",
-    "thumbnail": "https://i.ytimg.com/vi/X2SiYM8HWWo/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=X2SiYM8HWWo"
-  },
-  {
-    "id": "RlUJORIGmp8",
-    "title": "【環境最高数値】『レ・ブルー’26』最強人選&育成論 徹底解説【サカつく2026】フォメコン理論値、ネラッズーロとの比較、お勧めスキル構成、お勧め配置など",
-    "thumbnail": "https://i.ytimg.com/vi/RlUJORIGmp8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=RlUJORIGmp8"
   }
 ];
 
@@ -3731,6 +3731,126 @@ const getPlayerStatValue = (player, statName) => {
 function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
   const FORMATION_COMBOS = [
     {
+      id: 'diavolo05',
+      name: "ディアボロ・ディ・ミラノ’05",
+      rank: '虹',
+      policy: 'カウンター',
+      formationId: '451b_diavolo05',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+100%' },
+        { name: '決定力', val: '+50%' },
+        { name: '突破力', val: '+50%' }
+      ]
+    },
+
+    {
+      id: 'giallorosso98',
+      name: "ジャロロッソ’98",
+      rank: '虹',
+      policy: 'カウンター',
+      formationId: '343c_giallorosso98',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+90%' },
+        { name: '突破力', val: '+60%' },
+        { name: '決定力', val: '+50%' }
+      ]
+    },
+
+    {
+      id: 'aquilotti00',
+      name: "アクイロッティ’00",
+      rank: '虹',
+      policy: 'リアクション',
+      formationId: '442b_aquilotti00',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+100%' },
+        { name: 'ショートパス', val: '+50%' },
+        { name: 'コンタクト', val: '+50%' }
+      ]
+    },
+
+    {
+      id: 'friulani98Rainbow',
+      name: "イ・フリウラーニ’98",
+      rank: '虹',
+      policy: 'リアクション',
+      formationId: '343c_friulani98',
+      buffs: [
+        { name: 'タックル', val: '+90%' },
+        { name: 'マーク', val: '+90%' },
+        { name: 'パスカット', val: '+90%' },
+        { name: 'ショートパス', val: '+70%' },
+        { name: '突破力', val: '+60%' }
+      ]
+    },
+
+    {
+      id: 'losCafeteros13',
+      name: "ロス・カフェテロス’13",
+      rank: '虹',
+      policy: 'ポゼッション',
+      formationId: '442b_losCafeteros13',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+90%' },
+        { name: 'ショートパス', val: '+60%' },
+        { name: '決定力', val: '+50%' }
+      ]
+    },
+
+    {
+      id: 'crociati03',
+      name: "クロチャーティ’03",
+      rank: '虹',
+      policy: 'ポゼッション',
+      formationId: '343c_crociati03',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+70%' },
+        { name: 'ショートパス', val: '+70%' },
+        { name: '決定力', val: '+60%' }
+      ]
+    },
+
+    {
+      id: 'peacocks21',
+      name: "ザ・ピーコックス’21",
+      rank: '虹',
+      policy: 'ムービング',
+      formationId: '343c_peacocks21',
+      buffs: [
+        { name: 'タックル', val: '+110%' },
+        { name: 'マーク', val: '+110%' },
+        { name: 'パスカット', val: '+80%' },
+        { name: 'ショートパス', val: '+50%' },
+        { name: '突破力', val: '+50%' }
+      ]
+    },
+
+    {
+      id: 'schwarzRoten02',
+      name: "シュヴァルツ・ローテン’02",
+      rank: '虹',
+      policy: 'ムービング',
+      formationId: '442a_schwarzRoten02',
+      buffs: [
+        { name: 'タックル', val: '+100%' },
+        { name: 'マーク', val: '+100%' },
+        { name: 'パスカット', val: '+100%' },
+        { name: 'ショートパス', val: '+50%' },
+        { name: '突破力', val: '+50%' }
+      ]
+    },
+
+    {
       id: 'dieRoten26',
       name: "ディー・ローテン’26",
       rank: '金',
@@ -4363,6 +4483,158 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
   ];
 
 const FORMATIONS = [
+  {
+    id: '451b_diavolo05',
+    name: "4-5-1B (ディアボロ・ディ・ミラノ’05)",
+    comboId: 'diavolo05',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'LFB', label: 'LFB', top: '70%', left: '16%' },
+      { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%' },
+      { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
+      { id: 6, pos: 'DM', label: 'LDM', top: '54%', left: '36%' },
+      { id: 7, pos: 'DM', label: 'RDM', top: '54%', left: '64%' },
+      { id: 8, pos: 'LM', label: 'LM', top: '38%', left: '18%' },
+      { id: 9, pos: 'AM', label: 'AM', top: '34%', left: '50%' },
+      { id: 10, pos: 'RM', label: 'RM', top: '38%', left: '82%' },
+      { id: 11, pos: 'CF', label: 'CF', top: '14%', left: '50%' }
+    ]
+  },
+
+  {
+    id: '343c_giallorosso98',
+    name: "3-4-3C (ジャロロッソ’98)",
+    comboId: 'giallorosso98',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
+      { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
+      { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%' },
+      { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%' },
+      { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
+      { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
+      { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%' },
+      { id: 10, pos: 'CF', label: 'CF', top: '14%', left: '50%' },
+      { id: 11, pos: 'RW', label: 'RW', top: '18%', left: '80%' }
+    ]
+  },
+
+  {
+    id: '442b_aquilotti00',
+    name: "4-4-2B (アクイロッティ’00)",
+    comboId: 'aquilotti00',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'LFB', label: 'LFB', top: '70%', left: '16%' },
+      { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%' },
+      { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
+      { id: 6, pos: 'DM', label: 'LDM', top: '56%', left: '36%' },
+      { id: 7, pos: 'DM', label: 'RDM', top: '56%', left: '64%' },
+      { id: 8, pos: 'LM', label: 'LM', top: '38%', left: '18%' },
+      { id: 9, pos: 'RM', label: 'RM', top: '38%', left: '82%' },
+      { id: 10, pos: 'CF', label: 'LCF', top: '16%', left: '36%' },
+      { id: 11, pos: 'CF', label: 'RCF', top: '16%', left: '64%' }
+    ]
+  },
+
+  {
+    id: '343c_friulani98',
+    name: "3-4-3C (イ・フリウラーニ’98)",
+    comboId: 'friulani98Rainbow',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
+      { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
+      { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%' },
+      { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%' },
+      { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
+      { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
+      { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%' },
+      { id: 10, pos: 'CF', label: 'CF', top: '14%', left: '50%' },
+      { id: 11, pos: 'RW', label: 'RW', top: '18%', left: '80%' }
+    ]
+  },
+
+  {
+    id: '442b_losCafeteros13',
+    name: "4-4-2B (ロス・カフェテロス’13)",
+    comboId: 'losCafeteros13',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'LFB', label: 'LFB', top: '70%', left: '16%' },
+      { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%' },
+      { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
+      { id: 6, pos: 'DM', label: 'LDM', top: '56%', left: '36%' },
+      { id: 7, pos: 'DM', label: 'RDM', top: '56%', left: '64%' },
+      { id: 8, pos: 'LM', label: 'LM', top: '38%', left: '18%' },
+      { id: 9, pos: 'RM', label: 'RM', top: '38%', left: '82%' },
+      { id: 10, pos: 'CF', label: 'LCF', top: '16%', left: '36%' },
+      { id: 11, pos: 'CF', label: 'RCF', top: '16%', left: '64%' }
+    ]
+  },
+
+  {
+    id: '343c_crociati03',
+    name: "3-4-3C (クロチャーティ’03)",
+    comboId: 'crociati03',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
+      { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
+      { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%' },
+      { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%' },
+      { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
+      { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
+      { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%' },
+      { id: 10, pos: 'CF', label: 'CF', top: '14%', left: '50%' },
+      { id: 11, pos: 'RW', label: 'RW', top: '18%', left: '80%' }
+    ]
+  },
+
+  {
+    id: '343c_peacocks21',
+    name: "3-4-3C (ザ・ピーコックス’21)",
+    comboId: 'peacocks21',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
+      { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
+      { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%' },
+      { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%' },
+      { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
+      { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
+      { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%' },
+      { id: 10, pos: 'CF', label: 'CF', top: '14%', left: '50%' },
+      { id: 11, pos: 'RW', label: 'RW', top: '18%', left: '80%' }
+    ]
+  },
+
+  {
+    id: '442a_schwarzRoten02',
+    name: "4-4-2A (シュヴァルツ・ローテン’02)",
+    comboId: 'schwarzRoten02',
+    slots: [
+      { id: 1, pos: 'GK', label: 'GK', top: '90%', left: '50%' },
+      { id: 2, pos: 'LFB', label: 'LFB', top: '70%', left: '16%' },
+      { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
+      { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%' },
+      { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
+      { id: 6, pos: 'DM', label: 'DM', top: '56%', left: '50%' },
+      { id: 7, pos: 'LM', label: 'LM', top: '40%', left: '20%' },
+      { id: 8, pos: 'AM', label: 'AM', top: '34%', left: '50%' },
+      { id: 9, pos: 'RM', label: 'RM', top: '40%', left: '80%' },
+      { id: 10, pos: 'CF', label: 'LCF', top: '16%', left: '36%' },
+      { id: 11, pos: 'CF', label: 'RCF', top: '16%', left: '64%' }
+    ]
+  },
+
   {
     id: '433b_dieRoten26',
     name: "4-3-3B (ディー・ローテン’26)",
@@ -5537,7 +5809,7 @@ const runAutoBuildForFormation = (fmtToBuild) => {
           const pInSlot = sq[s.id];
           return checkPlayStyleRequirement(pInSlot, s.requiredStyle, s.minLevel);
         });
-        const allFulfilled = reqResults.length > 0 && reqResults.every(Boolean);
+        const allFulfilled = reqResults.every(Boolean);
         if (allFulfilled && activeCombo.buffs) {
           const natCnt = targetNation ? starters.filter(p => p.nationality === targetNation).length : 0;
           const nEx = natCnt * 2;
@@ -5811,7 +6083,7 @@ const handleUnifiedPolicyAutoBuild = () => {
           const pInSlot = sq[s.id];
           return checkPlayStyleRequirement(pInSlot, s.requiredStyle, s.minLevel);
         });
-        const allFulfilled = reqResults.length > 0 && reqResults.every(Boolean);
+        const allFulfilled = reqResults.every(Boolean);
         if (allFulfilled && activeCombo.buffs) {
           const natCnt = targetNation ? starters.filter(p => p.nationality === targetNation).length : 0;
           const nEx = natCnt * 2;
@@ -6100,6 +6372,8 @@ const comboValidation = useMemo(() => {
       hasMbappe2026: false,
       isCounterCombo: false,
       hasRonaldo2026: false,
+      isPossessionCombo: false,
+      hasEndoWataru: false,
       portugalPlayerCount: 0,
       portugalBonusPct: 0,
       francePlayerCount: 0,
@@ -6136,7 +6410,7 @@ const comboValidation = useMemo(() => {
       };
     });
 
-  const allReqsFulfilled = isPolicyMatch && reqResults.length > 0 && reqResults.every(r => r.isFulfilled);
+  const allReqsFulfilled = isPolicyMatch && reqResults.every(r => r.isFulfilled);
 
   const isSelecao = activeComboData.id === 'selecao70';
   const isLaRoja = activeComboData.id === 'laRoja26';
@@ -6149,6 +6423,8 @@ const comboValidation = useMemo(() => {
   const hasMbappe2026 = isMovingCombo && starterPlayers.some(p => p.id === 'p395');
   const isCounterCombo = activeComboData.policy === 'カウンター';
   const hasRonaldo2026 = isCounterCombo && starterPlayers.some(p => p.id === 'p408');
+  const isPossessionCombo = activeComboData.policy === 'ポゼッション';
+  const hasEndoWataru = isPossessionCombo && starterPlayers.some(p => p.name && (p.name.includes('遠藤航') || p.name.includes('遠藤 航')));
   const brazilPlayerCount = isSelecao ? starterPlayers.filter(p => p.nationality === 'ブラジル').length : 0;
   const brazilBonusPct = brazilPlayerCount * 2;
   const spainPlayerCount = isLaRoja ? starterPlayers.filter(p => p.nationality === 'スペイン').length : 0;
@@ -6259,6 +6535,31 @@ if (hasRonaldo2026) {
     totalComboStatBonus += extraSum;
   });
 }
+
+if (hasEndoWataru) {
+  const targetDefMidPos = ['DM', 'CB'];
+  const dmCbPossessionStarters = selectedFormation.slots
+    .filter(slot => targetDefMidPos.includes(slot.pos) && squadMap[slot.id])
+    .map(slot => {
+      const raw = squadMap[slot.id];
+      return builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
+    })
+    .filter(p => p.policy === 'ポゼッション');
+
+  ['マーク', 'コンタクト'].forEach(statName => {
+    let extraSum = 0;
+    dmCbPossessionStarters.forEach(p => {
+      extraSum += Math.floor(getPlayerStatValue(p, statName) * 0.05);
+    });
+    statBuffBreakdown.push({
+      name: `${statName}(DM/CB/PO)`,
+      basePct: 5,
+      effectivePct: 5,
+      gainedOverall: extraSum
+    });
+    totalComboStatBonus += extraSum;
+  });
+}
     }
 
 const totalPolicyBonus = policyBonusGained;
@@ -6282,6 +6583,8 @@ return {
   hasMbappe2026,
   isCounterCombo,
   hasRonaldo2026,
+  isPossessionCombo,
+  hasEndoWataru,
   portugalPlayerCount,
   portugalBonusPct,
   francePlayerCount,
@@ -6593,6 +6896,12 @@ return (
             すべて
           </button>
           <button
+            onClick={() => setComboRankFilter('虹')}
+            className={`px-2 py-0.5 rounded text-xs font-black transition-all cursor-pointer flex items-center gap-1 ${comboRankFilter === '虹' ? 'bg-gradient-to-r from-pink-500 via-amber-400 to-cyan-400 text-slate-950 shadow' : 'bg-slate-900 text-pink-300 border border-pink-500/40 hover:bg-slate-800'}`}
+          >
+            <span>🌈 虹コンボ</span>
+          </button>
+          <button
             onClick={() => setComboRankFilter('金')}
             className={`px-2 py-0.5 rounded text-xs font-black transition-all cursor-pointer flex items-center gap-1 ${comboRankFilter === '金' ? 'bg-amber-400 text-slate-950 shadow' : 'bg-slate-900 text-amber-400 border border-amber-500/40 hover:bg-slate-800'}`}
           >
@@ -6639,6 +6948,7 @@ return (
               return matchedFormations.map((fmt) => {
                 const combo = FORMATION_COMBOS.find(c => c.id === fmt.comboId);
                 const isSelected = selectedFormation.id === fmt.id;
+                const isRainbow = combo?.rank === '虹';
                 const isSilver = combo?.rank === '銀';
 
                 return (
@@ -6677,11 +6987,11 @@ return (
                     <td className="py-2.5 px-3 whitespace-nowrap">
                       {combo ? (
                         <div className="flex items-center gap-1.5">
-                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-black shadow-sm ${isSilver ? 'bg-slate-300 text-slate-950 border border-slate-200' : 'bg-amber-400 text-slate-950 border border-amber-300'}`}>
-                            {isSilver ? '銀' : '金'}
+                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-black shadow-sm ${isRainbow ? 'bg-gradient-to-r from-pink-500 via-amber-400 to-cyan-400 text-slate-950 border border-pink-300' : isSilver ? 'bg-slate-300 text-slate-950 border border-slate-200' : 'bg-amber-400 text-slate-950 border border-amber-300'}`}>
+                            {isRainbow ? '虹' : isSilver ? '銀' : '金'}
                           </span>
-                          <span className={`font-extrabold flex items-center gap-1 ${isSilver ? 'text-slate-100' : 'text-amber-400'}`}>
-                            <span>{isSilver ? '🥈' : '🏆'}</span>
+                          <span className={`font-extrabold flex items-center gap-1 ${isRainbow ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-amber-200 to-cyan-300' : isSilver ? 'text-slate-100' : 'text-amber-400'}`}>
+                            <span>{isRainbow ? '🌈' : isSilver ? '🥈' : '🏆'}</span>
                             <span>{combo.name}</span>
                           </span>
                         </div>
@@ -6695,8 +7005,8 @@ return (
                       {combo ? (
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {combo.buffs.map((b, bIdx) => (
-                            <span key={bIdx} className={`text-[10px] font-black px-1.5 py-0.5 rounded border ${isSilver ? 'bg-slate-800 border-slate-600 text-slate-200' : 'bg-amber-400/10 border-amber-400/30 text-amber-300'}`}>
-                              {b.name} <span className={isSilver ? 'text-cyan-300' : 'text-amber-400'}>{b.val}</span>
+                            <span key={bIdx} className={`text-[10px] font-black px-1.5 py-0.5 rounded border ${isRainbow ? 'bg-gradient-to-r from-pink-500/20 via-amber-400/20 to-cyan-400/20 border-pink-400/50 text-pink-100' : isSilver ? 'bg-slate-800 border-slate-600 text-slate-200' : 'bg-amber-400/10 border-amber-400/30 text-amber-300'}`}>
+                              {b.name} <span className={isRainbow ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-amber-200 to-cyan-300 font-black' : isSilver ? 'text-cyan-300' : 'text-amber-400'}>{b.val}</span>
                             </span>
                           ))}
                         </div>
@@ -6723,6 +7033,7 @@ return (
       if (!selectedFormation) return null;
 
       if (activeComboData && comboValidation) {
+        const isRainbow = activeComboData.rank === '虹';
         const isSilver = activeComboData.rank === '銀';
         const isComboActive = comboValidation.allReqsFulfilled;
         const reqCount = comboValidation.reqResults.length;
@@ -6730,23 +7041,25 @@ return (
 
         return (
           <div className={`p-4 rounded-2xl border transition-all space-y-3.5 shadow-2xl ${isComboActive
-            ? isSilver
-              ? 'bg-gradient-to-br from-slate-800/90 via-slate-900 to-slate-950 border-cyan-400/60 shadow-cyan-500/10'
-              : 'bg-gradient-to-br from-amber-950/60 via-slate-900 to-slate-950 border-amber-400/80 shadow-amber-500/20 ring-1 ring-amber-400/30'
+            ? isRainbow
+              ? 'bg-gradient-to-br from-fuchsia-950/60 via-slate-900 to-cyan-950/60 border-pink-400/80 shadow-pink-500/20 ring-1 ring-pink-400/30'
+              : isSilver
+                ? 'bg-gradient-to-br from-slate-800/90 via-slate-900 to-slate-950 border-cyan-400/60 shadow-cyan-500/10'
+                : 'bg-gradient-to-br from-amber-950/60 via-slate-900 to-slate-950 border-amber-400/80 shadow-amber-500/20 ring-1 ring-amber-400/30'
             : 'bg-gradient-to-br from-slate-900/90 via-slate-950 to-slate-950 border-slate-700/80'
             }`}>
             {/* Header row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
               <div className="flex items-center gap-3">
-                <span className={`p-2.5 rounded-2xl text-2xl shadow-lg flex items-center justify-center ${isSilver ? 'bg-gradient-to-br from-slate-200 to-slate-400 text-slate-950 font-black' : 'bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black'
+                <span className={`p-2.5 rounded-2xl text-2xl shadow-lg flex items-center justify-center ${isRainbow ? 'bg-gradient-to-br from-pink-400 via-amber-300 to-cyan-400 text-slate-950 font-black' : isSilver ? 'bg-gradient-to-br from-slate-200 to-slate-400 text-slate-950 font-black' : 'bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black'
                   }`}>
-                  {isSilver ? '🥈' : '🏆'}
+                  {isRainbow ? '🌈' : isSilver ? '🥈' : '🏆'}
                 </span>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm ${isSilver ? 'bg-slate-300 text-slate-950 border border-slate-200' : 'bg-amber-400 text-slate-950 border border-amber-300'
+                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full shadow-sm ${isRainbow ? 'bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 text-slate-950 border border-pink-200' : isSilver ? 'bg-slate-300 text-slate-950 border border-slate-200' : 'bg-amber-400 text-slate-950 border border-amber-300'
                       }`}>
-                      {isSilver ? '銀コンボ' : '金コンボ'}
+                      {isRainbow ? '虹コンボ' : isSilver ? '銀コンボ' : '金コンボ'}
                     </span>
 
                     {/* コンボ発動ステータスバッジ */}
@@ -6804,7 +7117,7 @@ return (
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {activeComboData.buffs.map((b, i) => (
                     <span key={i} className={`px-2 py-0.5 rounded font-num font-black text-xs shadow-sm ${isComboActive
-                      ? isSilver ? 'bg-cyan-400 text-slate-950' : 'bg-amber-400 text-slate-950'
+                      ? isRainbow ? 'bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 text-slate-950' : isSilver ? 'bg-cyan-400 text-slate-950' : 'bg-amber-400 text-slate-950'
                       : 'bg-slate-800 text-slate-400 border border-slate-700'
                       }`}>
                       {b.name} {b.val}
@@ -6911,6 +7224,11 @@ return (
                         <FlagIcon nationality="ポルトガル" /> ロナウド(2026) 発動中 (CF/LW/RWカウンター 冷静さ・突破力 +10%)
                       </span>
                     )}
+                    {comboValidation.isPossessionCombo && comboValidation.hasEndoWataru && (
+                      <span className="text-xs text-cyan-300 font-bold flex items-center gap-1">
+                        <FlagIcon nationality="日本" /> 遠藤航 発動中 (DM/CBポゼッション マーク・コンタクト +5%)
+                      </span>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -7007,6 +7325,22 @@ return (
                 </div>
                 <span className={`px-2 py-0.5 rounded font-black text-[11px] whitespace-nowrap shadow ${comboValidation.hasRonaldo2026 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
                   {comboValidation.hasRonaldo2026 ? 'ロナウド組み込み中 (+10% 適用中)' : 'ロナウド未組み込み'}
+                </span>
+              </div>
+            )}
+
+            {/* Possession Combo: Wataru Endo bonus note */}
+            {comboValidation.isPossessionCombo && (
+              <div className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${comboValidation.hasEndoWataru
+                ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-200'
+                : 'bg-slate-950 border-slate-800 text-slate-300'
+                }`}>
+                <div className="flex items-center gap-2">
+                  <FlagIcon nationality="日本" className="w-5 h-3.5 object-cover rounded-xs shadow-sm" />
+                  <span className="font-bold">遠藤航を組み込むことで、DM・CBのポゼッション選手がマークとコンタクト5％UP！</span>
+                </div>
+                <span className={`px-2 py-0.5 rounded font-black text-[11px] whitespace-nowrap shadow ${comboValidation.hasEndoWataru ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
+                  {comboValidation.hasEndoWataru ? '遠藤航組み込み中 (+5% 適用中)' : '遠藤航未組み込み'}
                 </span>
               </div>
             )}
@@ -7175,6 +7509,10 @@ return (
             if (comboValidation.hasRonaldo2026 && ['CF', 'LW', 'RW'].includes(slot.pos) && player.policy === 'カウンター') {
               comboGain += Math.floor(getPlayerStatValue(player, '冷静さ') * 0.1);
               comboGain += Math.floor(getPlayerStatValue(player, '突破力') * 0.1);
+            }
+            if (comboValidation.hasEndoWataru && ['DM', 'CB'].includes(slot.pos) && player.policy === 'ポゼッション') {
+              comboGain += Math.floor(getPlayerStatValue(player, 'マーク') * 0.05);
+              comboGain += Math.floor(getPlayerStatValue(player, 'コンタクト') * 0.05);
             }
           }
           effectiveOverall = player.overall + policyGain + comboGain;
