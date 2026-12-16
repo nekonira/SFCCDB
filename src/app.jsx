@@ -183,6 +183,12 @@ const FlagIcon = ({ nationality, className = "w-4 h-3 inline-block object-cover 
 
 const YOUTUBE_VIDEOS = [
   {
+    "id": "fkpuoQ6T7no",
+    "title": "【完全網羅】最新アップデート情報を総まとめ Ver.3.0【サカつく2027】虹フォメコン8種追加、シナリオモード最新情報、バルセロナ配布、新ガチャラインナップ、新プレースタイル追加など",
+    "thumbnail": "https://i.ytimg.com/vi/fkpuoQ6T7no/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=fkpuoQ6T7no"
+  },
+  {
     "id": "2KflqUPDss4",
     "title": "【引く前に見て】鬼強新特練カード徹底解説！ついに来た、金の飛び出しGKスキル【サカつく2026】ケイン、ノイアー、ルーク・ショー、リンデロフ",
     "thumbnail": "https://i.ytimg.com/vi/2KflqUPDss4/hqdefault.jpg",
@@ -235,12 +241,6 @@ const YOUTUBE_VIDEOS = [
     "title": "【完全網羅】最新アップデート情報を総まとめ Ver.2.4【サカつく2026】新フォメコン追加、新サカつくモード最新情報、WPS仕様変更、ポルトガルガチャ、限定特練カード、スカウト選手選抜登録など",
     "thumbnail": "https://i.ytimg.com/vi/dUVvYpkfBW8/hqdefault.jpg",
     "url": "https://www.youtube.com/watch?v=dUVvYpkfBW8"
-  },
-  {
-    "id": "X2SiYM8HWWo",
-    "title": "【引く前に見て】大荒れフランスガチャ第三弾、徹底解説！正直、意味不明です【サカつく2026】ドゥエ、カンテ、ラクロワ、ジャカ",
-    "thumbnail": "https://i.ytimg.com/vi/X2SiYM8HWWo/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=X2SiYM8HWWo"
   }
 ];
 
