@@ -12099,6 +12099,9 @@ window.INITIAL_PLAYERS_PART1 = [
     "nationality": "日本",
     "policy": "カウンター",
     "playStyle": "ドリブラーRM",
+    "subPlayStyles": [
+      "ドリブラーRW"
+    ],
     "playStyleLevel": "Ⅱ",
     "overall": 7177,
     "maxOverall": 15434,
@@ -12644,6 +12647,9 @@ window.INITIAL_PLAYERS_PART1 = [
     "nationality": "日本",
     "policy": "カウンター",
     "playStyle": "ドリブラーLM",
+    "subPlayStyles": [
+      "ドリブラーLW"
+    ],
     "playStyleLevel": "Ⅲ",
     "overall": 7043,
     "maxOverall": 15263,

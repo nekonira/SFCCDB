@@ -1383,6 +1383,1183 @@ window.INITIAL_PLAYERS = [].concat(
       { name: '反撃のロングキック', rank: '銀', description: '発動条件：絶好調　/　反応速度・ロングパスUP' }
     ],
     avatarUrl: ''
+  },
+  {
+    id: 'p428',
+    name: 'マルキーニョス(2026-2027)',
+    readingName: 'まるきーにょす',
+    category: 'DF',
+    mainPosition: 'CB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'ブラジル',
+    policy: 'リアクション',
+    playStyle: 'スプリントCB',
+    playStyleLevel: 'Ⅲ',
+    overall: 7734,
+    maxOverall: 16032,
+    baseStats: { shoot: 1072, pass: 1345, dribble: 1215, defense: 1480, physical: 1438, speed: 914 },
+    detailStats: {
+      shoot: { finishing: 351, power: 360, composure: 361 },
+      pass: { shortPass: 470, longPass: 450, accuracy: 425 },
+      dribble: { breakout: 402, keeping: 394, ballTouch: 419 },
+      defense: { tackle: 486, interception: 497, marking: 497 },
+      physical: { jumping: 472, contact: 476, stamina: 490 },
+      speed: { running: 460, agility: 454 }
+    },
+    maxEnhanced: {
+      overall: 16032,
+      baseStats: { shoot: 2569, pass: 2914, dribble: 2748, defense: 3085, physical: 3031, speed: 1960 },
+      detailStats: {
+        shoot: { finishing: 850, power: 859, composure: 860 },
+        pass: { shortPass: 993, longPass: 973, accuracy: 948 },
+        dribble: { breakout: 913, keeping: 905, ballTouch: 930 },
+        defense: { tackle: 1021, interception: 1032, marking: 1032 },
+        physical: { jumping: 1007, contact: 1011, stamina: 1013 },
+        speed: { running: 983, agility: 977 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: 'アイソレートフィード', rank: '金', description: '発動エリア：中中・後左中右　/　発動条件：ロングパス時　/　ロングパス・キック精度UP　/　成功時に受け手のトラップ発生確率UP' },
+    abilities: [
+      { name: '守りの哲学', rank: '金', description: '発動条件：好調　/　タックル・パスカット・マークUP' },
+      { name: '跳躍のパサー', rank: '銀', description: '発動条件：好調　/　ショートパス・ジャンプUP' },
+      { name: 'ムービングウォール', rank: '銅', description: '発動条件：絶好調　/　コンタクト・スタミナUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p429',
+    name: 'キリアン・エンバペ(2026-2027)',
+    readingName: 'きりあん・えんばぺ',
+    category: 'FW',
+    mainPosition: 'CF',
+    subPositions: ['LW'],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'フランス',
+    policy: 'ポゼッション',
+    playStyle: 'ストライカー',
+    playStyleLevel: 'Ⅲ',
+    overall: 7701,
+    maxOverall: 15950,
+    baseStats: { shoot: 1465, pass: 1282, dribble: 1505, defense: 779, physical: 1342, speed: 1017 },
+    detailStats: {
+      shoot: { finishing: 493, power: 475, composure: 497 },
+      pass: { shortPass: 413, longPass: 410, accuracy: 459 },
+      dribble: { breakout: 506, keeping: 505, ballTouch: 494 },
+      defense: { tackle: 239, interception: 280, marking: 260 },
+      physical: { jumping: 431, contact: 466, stamina: 445 },
+      speed: { running: 512, agility: 505 }
+    },
+    maxEnhanced: {
+      overall: 15950,
+      baseStats: { shoot: 3070, pass: 2815, dribble: 3086, defense: 2276, physical: 2923, speed: 2063 },
+      detailStats: {
+        shoot: { finishing: 1028, power: 1010, composure: 1032 },
+        pass: { shortPass: 924, longPass: 921, accuracy: 970 },
+        dribble: { breakout: 1029, keeping: 1028, ballTouch: 1029 },
+        defense: { tackle: 738, interception: 779, marking: 759 },
+        physical: { jumping: 954, contact: 1001, stamina: 968 },
+        speed: { running: 1035, agility: 1028 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: -1, dribble: 0, shoot: 1, longShoot: 0,
+      shortPass: 0, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: -1, rushOut: 0, feint: 0, press: -1
+    },
+    skill: { name: 'イモータルショット', rank: '金', description: '発動エリア：前中　/　発動条件：シュート時　/　決定力・キック力・冷静さUP' },
+    abilities: [
+      { name: '砕氷船', rank: '金', description: '発動条件：好調　/　冷静さ・突破力・ボールタッチUP' },
+      { name: 'ゴール前の落ち着き', rank: '銀', description: '発動条件：好調　/　決定力・ボールタッチUP' },
+      { name: 'ムービングターゲット', rank: '銅', description: '発動条件：絶好調　/　キープ力・走力UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p430',
+    name: 'ウィリアム・サリバ(2026-2027)',
+    readingName: 'うぃりあむ・さりば',
+    category: 'DF',
+    mainPosition: 'CB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'フランス',
+    policy: 'ムービング',
+    playStyle: 'ストッパー',
+    playStyleLevel: 'Ⅲ',
+    overall: 7946,
+    maxOverall: 16251,
+    baseStats: { shoot: 1048, pass: 1409, dribble: 1328, defense: 1503, physical: 1471, speed: 925 },
+    detailStats: {
+      shoot: { finishing: 316, power: 368, composure: 364 },
+      pass: { shortPass: 479, longPass: 469, accuracy: 461 },
+      dribble: { breakout: 423, keeping: 436, ballTouch: 469 },
+      defense: { tackle: 495, interception: 505, marking: 503 },
+      physical: { jumping: 491, contact: 500, stamina: 480 },
+      speed: { running: 469, agility: 456 }
+    },
+    maxEnhanced: {
+      overall: 16251,
+      baseStats: { shoot: 2545, pass: 2978, dribble: 2861, defense: 3108, physical: 3064, speed: 1971 },
+      detailStats: {
+        shoot: { finishing: 815, power: 867, composure: 863 },
+        pass: { shortPass: 1002, longPass: 992, accuracy: 984 },
+        dribble: { breakout: 934, keeping: 947, ballTouch: 980 },
+        defense: { tackle: 1030, interception: 1040, marking: 1038 },
+        physical: { jumping: 1026, contact: 1035, stamina: 1003 },
+        speed: { running: 992, agility: 979 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: '絶対防壁', rank: '金', description: '発動エリア：中左中右・後左中右　/　発動条件：コンタクト時　/　コンタクト・タックル・マークUP' },
+    abilities: [
+      { name: '絶え間ない寸断', rank: '金', description: '発動条件：好調　/　パスカット・ジャンプ・スタミナUP' },
+      { name: 'ピッチの掃除屋', rank: '銀', description: '発動条件：好調　/　タックル・スタミナUP' },
+      { name: '剛柔のタッチ', rank: '銅', description: '発動条件：好調　/　ボールタッチ・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p431',
+    name: 'トレント・アレクサンダー＝アーノルド(2026-2027)',
+    readingName: 'とれんと・あれくさんだー＝あーのるど',
+    category: 'DF',
+    mainPosition: 'RFB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'イングランド',
+    policy: 'リアクション',
+    playStyle: 'ウイングバックRFB',
+    playStyleLevel: 'Ⅱ',
+    overall: 7903,
+    maxOverall: 16114,
+    baseStats: { shoot: 1191, pass: 1541, dribble: 1500, defense: 1395, physical: 1372, speed: 962 },
+    detailStats: {
+      shoot: { finishing: 384, power: 400, composure: 407 },
+      pass: { shortPass: 506, longPass: 519, accuracy: 516 },
+      dribble: { breakout: 498, keeping: 490, ballTouch: 512 },
+      defense: { tackle: 471, interception: 468, marking: 456 },
+      physical: { jumping: 445, contact: 462, stamina: 465 },
+      speed: { running: 476, agility: 486 }
+    },
+    maxEnhanced: {
+      overall: 16114,
+      baseStats: { shoot: 2688, pass: 3110, dribble: 3033, defense: 3000, physical: 2941, speed: 2032 },
+      detailStats: {
+        shoot: { finishing: 883, power: 899, composure: 906 },
+        pass: { shortPass: 1029, longPass: 1042, accuracy: 1039 },
+        dribble: { breakout: 1009, keeping: 1001, ballTouch: 1023 },
+        defense: { tackle: 1006, interception: 1003, marking: 991 },
+        physical: { jumping: 956, contact: 985, stamina: 1000 },
+        speed: { running: 1011, agility: 1021 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: 1, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 1, throughPass: 1, cutIn: -2, keep: -1,
+      delay: 0, rushOut: 1, feint: 0, press: 0
+    },
+    skill: { name: '仕上げの架け橋', rank: '銀', description: '発動エリア：中左右・後左右　/　発動条件：ロングパス時　/　ロングパス・キック精度UP　/　成功時に受け手のシュート発生確率UP' },
+    abilities: [
+      { name: '正確無比なキック', rank: '金', description: '発動条件：好調　/　ショートパス・ロングパス・キック精度UP' },
+      { name: '高速のボールタッチ', rank: '銀', description: '発動条件：好調　/　ボールタッチ・走力UP' },
+      { name: 'ワイドカッター', rank: '銀', description: '発動条件：好調　/　突破力・パスカットUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p432',
+    name: 'ディオゴ・コスタ(2026-2027)',
+    readingName: 'でぃおご・こすた',
+    category: 'GK',
+    mainPosition: 'GK',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'ポルトガル',
+    policy: 'カウンター',
+    playStyle: 'オーソドックスGK',
+    playStyleLevel: 'Ⅲ',
+    overall: 7950,
+    maxOverall: 16335,
+    baseStats: { shoot: 928, pass: 1414, dribble: 1114, defense: 1490, physical: 1358, speed: 932 },
+    detailStats: {
+      shoot: { finishing: 274, power: 309, composure: 345 },
+      pass: { shortPass: 480, longPass: 475, accuracy: 459 },
+      dribble: { breakout: 367, keeping: 336, ballTouch: 411 },
+      defense: { tackle: 482, interception: 504, marking: 504 },
+      physical: { jumping: 462, contact: 490, stamina: 406 },
+      speed: { running: 425, agility: 507 }
+    },
+    maxEnhanced: {
+      overall: 16335,
+      baseStats: { shoot: 2389, pass: 3019, dribble: 2575, defense: 3095, physical: 2951, speed: 1954 },
+      detailStats: {
+        shoot: { finishing: 761, power: 796, composure: 832 },
+        pass: { shortPass: 1015, longPass: 1010, accuracy: 994 },
+        dribble: { breakout: 854, keeping: 823, ballTouch: 898 },
+        defense: { tackle: 1017, interception: 1039, marking: 1039 },
+        physical: { jumping: 997, contact: 1025, stamina: 929 },
+        speed: { running: 936, agility: 1018 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -2, shoot: -1, longShoot: -1,
+      shortPass: -1, longPass: 1, throughPass: -1, cutIn: -1, keep: -1,
+      delay: -1, rushOut: -1, feint: -1, press: -1
+    },
+    skill: { name: '難攻不落', rank: '金', description: '発動エリア：後中　/　発動条件：セービング時　/　セービング・反応速度UP' },
+    abilities: [
+      { name: '守護神', rank: '金', description: '発動条件：好調　/　セービング・反応速度・1対1UP' },
+      { name: '俊敏なパサー', rank: '銀', description: '発動条件：好調　/　ショートパス・敏捷性UP' },
+      { name: 'パワフルジャンパー', rank: '銀', description: '発動条件：好調　/　ジャンプ・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p433',
+    name: 'ジョアン・ネベス(2026-2027)',
+    readingName: 'じょあん・ねべす',
+    category: 'MF',
+    mainPosition: 'DM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'ポルトガル',
+    policy: 'カウンター',
+    playStyle: 'パサーDM',
+    playStyleLevel: 'Ⅲ',
+    overall: 7663,
+    maxOverall: 15832,
+    baseStats: { shoot: 1248, pass: 1498, dribble: 1530, defense: 1200, physical: 1371, speed: 922 },
+    detailStats: {
+      shoot: { finishing: 438, power: 371, composure: 439 },
+      pass: { shortPass: 503, longPass: 499, accuracy: 496 },
+      dribble: { breakout: 508, keeping: 519, ballTouch: 503 },
+      defense: { tackle: 414, interception: 394, marking: 392 },
+      physical: { jumping: 437, contact: 430, stamina: 504 },
+      speed: { running: 434, agility: 488 }
+    },
+    maxEnhanced: {
+      overall: 15832,
+      baseStats: { shoot: 2793, pass: 3103, dribble: 3063, defense: 2781, physical: 2940, speed: 1944 },
+      detailStats: {
+        shoot: { finishing: 949, power: 882, composure: 962 },
+        pass: { shortPass: 1038, longPass: 1034, accuracy: 1031 },
+        dribble: { breakout: 1019, keeping: 1030, ballTouch: 1014 },
+        defense: { tackle: 949, interception: 917, marking: 915 },
+        physical: { jumping: 948, contact: 953, stamina: 1039 },
+        speed: { running: 945, agility: 999 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 2, longPass: -1, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: 'ビルドアップサポート', rank: '銀', description: '発動エリア：中左右・後左右　/　発動条件：トラップ時　/　ボールタッチ・ショートパスUP　/　成功時に自身のショートパス発生確率UP' },
+    abilities: [
+      { name: 'スパイダーウェブ', rank: '金', description: '発動条件：好調　/　パスカット・マーク・スタミナUP' },
+      { name: '反撃のパサー', rank: '銀', description: '発動条件：絶好調　/　ショートパス・タックルUP' },
+      { name: '競り合うロングパサー', rank: '銅', description: '発動条件：好調　/　ロングパス・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p434',
+    name: 'エベレチ・エゼ(2026-2027)',
+    readingName: 'えべれち・えぜ',
+    category: 'MF',
+    mainPosition: 'AM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'イングランド',
+    policy: 'ムービング',
+    playStyle: 'アタッカー',
+    playStyleLevel: 'Ⅲ',
+    overall: 7676,
+    maxOverall: 15812,
+    baseStats: { shoot: 1389, pass: 1387, dribble: 1489, defense: 1125, physical: 1283, speed: 970 },
+    detailStats: {
+      shoot: { finishing: 463, power: 453, composure: 473 },
+      pass: { shortPass: 463, longPass: 457, accuracy: 467 },
+      dribble: { breakout: 501, keeping: 501, ballTouch: 487 },
+      defense: { tackle: 367, interception: 387, marking: 371 },
+      physical: { jumping: 403, contact: 431, stamina: 449 },
+      speed: { running: 481, agility: 489 }
+    },
+    maxEnhanced: {
+      overall: 15812,
+      baseStats: { shoot: 2934, pass: 2968, dribble: 3058, defense: 2670, physical: 2852, speed: 2004 },
+      detailStats: {
+        shoot: { finishing: 974, power: 964, composure: 996 },
+        pass: { shortPass: 998, longPass: 980, accuracy: 990 },
+        dribble: { breakout: 1024, keeping: 1024, ballTouch: 1010 },
+        defense: { tackle: 890, interception: 898, marking: 882 },
+        physical: { jumping: 914, contact: 954, stamina: 984 },
+        speed: { running: 992, agility: 1012 }
+      }
+    },
+    playTendencies: {
+      attack: 0, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: '変速ギア', rank: '銀', description: '発動エリア：前中・中中　/　発動条件：ドリブル時　/　突破力・キープ力UP' },
+    abilities: [
+      { name: '変幻自在のドリブラー', rank: '金', description: '発動条件：好調　/　突破力・キープ力・ボールタッチUP' },
+      { name: '俊敏なパサー', rank: '銀', description: '発動条件：好調　/　ショートパス・敏捷性UP' },
+      { name: '冷静なファイター', rank: '銅', description: '発動条件：好調　/　冷静さ・スタミナUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p435',
+    name: '遠藤航(2026-2027)',
+    readingName: 'えんどうわたる',
+    category: 'MF',
+    mainPosition: 'DM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: '日本',
+    policy: 'ポゼッション',
+    playStyle: 'ハードマーカー',
+    playStyleLevel: 'Ⅲ',
+    overall: 7429,
+    maxOverall: 15576,
+    baseStats: { shoot: 1129, pass: 1264, dribble: 1391, defense: 1455, physical: 1369, speed: 927 },
+    detailStats: {
+      shoot: { finishing: 354, power: 392, composure: 383 },
+      pass: { shortPass: 436, longPass: 429, accuracy: 399 },
+      dribble: { breakout: 449, keeping: 460, ballTouch: 482 },
+      defense: { tackle: 489, interception: 489, marking: 477 },
+      physical: { jumping: 459, contact: 454, stamina: 456 },
+      speed: { running: 450, agility: 477 }
+    },
+    maxEnhanced: {
+      overall: 15576,
+      baseStats: { shoot: 2674, pass: 2869, dribble: 2924, defense: 3036, physical: 2938, speed: 1949 },
+      detailStats: {
+        shoot: { finishing: 865, power: 903, composure: 906 },
+        pass: { shortPass: 971, longPass: 964, accuracy: 934 },
+        dribble: { breakout: 960, keeping: 971, ballTouch: 993 },
+        defense: { tackle: 1024, interception: 1012, marking: 1000 },
+        physical: { jumping: 970, contact: 977, stamina: 991 },
+        speed: { running: 961, agility: 988 }
+      }
+    },
+    playTendencies: {
+      attack: 0, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: 'エリアの格闘家', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：コンタクト時　/　コンタクト・タックル・マークUP' },
+    abilities: [
+      { name: '日本のキャプテン', rank: '銀', description: '発動条件：キャプテンに指定　/　DM・CBのポゼッション選手がマーク・コンタクトUP' },
+      { name: 'ボールハンター', rank: '銀', description: '発動条件：絶好調　/　タックル・マークUP' },
+      { name: 'ピッチの分断者', rank: '銅', description: '発動条件：絶好調　/　パスカット・スタミナUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p436',
+    name: 'フリオ・エンシソ(2026-2027)',
+    readingName: 'ふりお・えんしそ',
+    category: 'MF',
+    mainPosition: 'AM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'パラグアイ',
+    policy: 'リアクション',
+    playStyle: 'アタッカー',
+    playStyleLevel: 'Ⅲ',
+    overall: 7616,
+    maxOverall: 15763,
+    baseStats: { shoot: 1395, pass: 1316, dribble: 1474, defense: 1151, physical: 1271, speed: 960 },
+    detailStats: {
+      shoot: { finishing: 478, power: 460, composure: 457 },
+      pass: { shortPass: 445, longPass: 447, accuracy: 424 },
+      dribble: { breakout: 496, keeping: 499, ballTouch: 479 },
+      defense: { tackle: 384, interception: 391, marking: 376 },
+      physical: { jumping: 395, contact: 434, stamina: 442 },
+      speed: { running: 478, agility: 482 }
+    },
+    maxEnhanced: {
+      overall: 15763,
+      baseStats: { shoot: 2940, pass: 2897, dribble: 3043, defense: 2696, physical: 2840, speed: 1994 },
+      detailStats: {
+        shoot: { finishing: 989, power: 971, composure: 980 },
+        pass: { shortPass: 980, longPass: 970, accuracy: 947 },
+        dribble: { breakout: 1019, keeping: 1022, ballTouch: 1002 },
+        defense: { tackle: 907, interception: 902, marking: 887 },
+        physical: { jumping: 906, contact: 957, stamina: 977 },
+        speed: { running: 989, agility: 1005 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: 0, dribble: 0, shoot: 1, longShoot: 2,
+      shortPass: 0, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: 'ロングキャノン', rank: '銀', description: '発動エリア：前中・中中　/　発動条件：シュート・ロングシュート時　/　決定力・キック力UP' },
+    abilities: [
+      { name: '多彩な足技', rank: '金', description: '発動条件：好調　/　突破力・キープ力・敏捷性UP' },
+      { name: 'ゴール前の落ち着き', rank: '銀', description: '発動条件：好調　/　決定力・ボールタッチUP' },
+      { name: '快速のロングパサー', rank: '銅', description: '発動条件：絶好調　/　ロングパス・走力UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p437',
+    name: 'ケナン・ユルディズ(2026-2027)',
+    readingName: 'けなん・ゆるでぃず',
+    category: 'MF',
+    mainPosition: 'LM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'トルコ',
+    policy: 'ムービング',
+    playStyle: 'サイドアタッカーLM',
+    playStyleLevel: 'Ⅱ',
+    overall: 7630,
+    maxOverall: 15874,
+    baseStats: { shoot: 1413, pass: 1398, dribble: 1481, defense: 894, physical: 1194, speed: 957 },
+    detailStats: {
+      shoot: { finishing: 485, power: 460, composure: 468 },
+      pass: { shortPass: 469, longPass: 465, accuracy: 464 },
+      dribble: { breakout: 498, keeping: 496, ballTouch: 487 },
+      defense: { tackle: 302, interception: 310, marking: 282 },
+      physical: { jumping: 355, contact: 425, stamina: 414 },
+      speed: { running: 460, agility: 497 }
+    },
+    maxEnhanced: {
+      overall: 15874,
+      baseStats: { shoot: 2970, pass: 2967, dribble: 3074, defense: 2403, physical: 2739, speed: 2027 },
+      detailStats: {
+        shoot: { finishing: 1008, power: 971, composure: 991 },
+        pass: { shortPass: 992, longPass: 988, accuracy: 987 },
+        dribble: { breakout: 1033, keeping: 1031, ballTouch: 1010 },
+        defense: { tackle: 813, interception: 809, marking: 781 },
+        physical: { jumping: 866, contact: 936, stamina: 937 },
+        speed: { running: 995, agility: 1032 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: -1, dribble: 1, shoot: 0, longShoot: 0,
+      shortPass: 0, longPass: 0, throughPass: 0, cutIn: -1, keep: 0,
+      delay: -1, rushOut: 2, feint: 1, press: 0
+    },
+    skill: { name: '予測不能', rank: '金', description: '発動エリア：前左右・中左右　/　発動条件：ドリブル中　/　突破力・キープ力UP　/　成功時にショートパス発生確率UP' },
+    abilities: [
+      { name: '躍動するステップ', rank: '金', description: '発動条件：絶好調　/　突破力・ボールタッチ・敏捷性UP' },
+      { name: 'ムービングターゲット', rank: '銀', description: '発動条件：好調　/　キープ力・走力UP' },
+      { name: 'フィニッシュメイクセンス', rank: '銅', description: '発動条件：絶好調　/　決定力・ショートパスUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p438',
+    name: 'アイメリク・ラポルテ(2026-2027)',
+    readingName: 'あいめりく・らぽるて',
+    category: 'DF',
+    mainPosition: 'CB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'スペイン',
+    policy: 'ポゼッション',
+    playStyle: '組立CB',
+    playStyleLevel: 'Ⅲ',
+    overall: 7640,
+    maxOverall: 15948,
+    baseStats: { shoot: 1050, pass: 1357, dribble: 1236, defense: 1426, physical: 1412, speed: 838 },
+    detailStats: {
+      shoot: { finishing: 327, power: 365, composure: 358 },
+      pass: { shortPass: 473, longPass: 460, accuracy: 424 },
+      dribble: { breakout: 403, keeping: 397, ballTouch: 436 },
+      defense: { tackle: 457, interception: 490, marking: 479 },
+      physical: { jumping: 491, contact: 462, stamina: 459 },
+      speed: { running: 412, agility: 426 }
+    },
+    maxEnhanced: {
+      overall: 15948,
+      baseStats: { shoot: 2547, pass: 2926, dribble: 2769, defense: 3031, physical: 3005, speed: 1884 },
+      detailStats: {
+        shoot: { finishing: 826, power: 864, composure: 857 },
+        pass: { shortPass: 996, longPass: 983, accuracy: 947 },
+        dribble: { breakout: 914, keeping: 908, ballTouch: 947 },
+        defense: { tackle: 992, interception: 1025, marking: 1014 },
+        physical: { jumping: 1026, contact: 997, stamina: 982 },
+        speed: { running: 935, agility: 949 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: 'インビンシブルフィード', rank: '金', description: '発動エリア：中左中右・後左中右　/　発動条件：LW・RW・LM・RMの選手へのロングパス時　/　ロングパス・キック精度UP　/　成功時に受け手のトラップ発生確率UP' },
+    abilities: [
+      { name: 'パワフルマーカー', rank: '金', description: '発動条件：絶好調　/　パスカット・マーク・ジャンプUP' },
+      { name: 'ハードタックラー', rank: '銀', description: '発動条件：好調　/　タックル・コンタクトUP' },
+      { name: '長短のキック', rank: '銅', description: '発動条件：好調　/　ショートパス・ロングパスUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p439',
+    name: 'ゴンサロ・ベルナルド・イナシオ(2026-2027)',
+    readingName: 'ごんさろ・べるなるど・いなしお',
+    category: 'DF',
+    mainPosition: 'CB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'ポルトガル',
+    policy: 'カウンター',
+    playStyle: 'ストッパー',
+    playStyleLevel: 'Ⅱ',
+    overall: 7633,
+    maxOverall: 15962,
+    baseStats: { shoot: 1039, pass: 1343, dribble: 1284, defense: 1454, physical: 1365, speed: 797 },
+    detailStats: {
+      shoot: { finishing: 333, power: 355, composure: 351 },
+      pass: { shortPass: 455, longPass: 459, accuracy: 429 },
+      dribble: { breakout: 408, keeping: 427, ballTouch: 449 },
+      defense: { tackle: 471, interception: 488, marking: 495 },
+      physical: { jumping: 479, contact: 462, stamina: 424 },
+      speed: { running: 398, agility: 399 }
+    },
+    maxEnhanced: {
+      overall: 15962,
+      baseStats: { shoot: 2536, pass: 2912, dribble: 2817, defense: 3059, physical: 2958, speed: 1843 },
+      detailStats: {
+        shoot: { finishing: 832, power: 854, composure: 850 },
+        pass: { shortPass: 978, longPass: 982, accuracy: 952 },
+        dribble: { breakout: 919, keeping: 938, ballTouch: 960 },
+        defense: { tackle: 1006, interception: 1023, marking: 1030 },
+        physical: { jumping: 1014, contact: 997, stamina: 947 },
+        speed: { running: 921, agility: 922 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: 'エリアの格闘家', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：コンタクト時　/　コンタクト・タックル・マークUP' },
+    abilities: [
+      { name: '強襲', rank: '金', description: '発動条件：絶好調　/　タックル・マーク・コンタクトUP' },
+      { name: '上空の寸断者', rank: '銀', description: '発動条件：好調　/　パスカット・ジャンプUP' },
+      { name: '競り合うロングパサー', rank: '銅', description: '発動条件：好調　/　ロングパス・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p440',
+    name: 'ダビド・デ・ヘア(2026-2027)',
+    readingName: 'だびど・で・へあ',
+    category: 'GK',
+    mainPosition: 'GK',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'スペイン',
+    policy: 'ムービング',
+    playStyle: 'オーソドックスGK',
+    playStyleLevel: 'Ⅱ',
+    overall: 7533,
+    maxOverall: 15928,
+    baseStats: { shoot: 1050, pass: 886, dribble: 1095, defense: 1467, physical: 1343, speed: 913 },
+    detailStats: {
+      shoot: { finishing: 322, power: 371, composure: 357 },
+      pass: { shortPass: 297, longPass: 281, accuracy: 308 },
+      dribble: { breakout: 363, keeping: 337, ballTouch: 395 },
+      defense: { tackle: 490, interception: 490, marking: 487 },
+      physical: { jumping: 468, contact: 443, stamina: 432 },
+      speed: { running: 425, agility: 488 }
+    },
+    maxEnhanced: {
+      overall: 15928,
+      baseStats: { shoot: 2511, pass: 2491, dribble: 2556, defense: 3072, physical: 2936, speed: 1935 },
+      detailStats: {
+        shoot: { finishing: 809, power: 858, composure: 844 },
+        pass: { shortPass: 832, longPass: 816, accuracy: 843 },
+        dribble: { breakout: 850, keeping: 824, ballTouch: 882 },
+        defense: { tackle: 1025, interception: 1025, marking: 1022 },
+        physical: { jumping: 1003, contact: 978, stamina: 955 },
+        speed: { running: 936, agility: 999 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -2, shoot: -1, longShoot: -1,
+      shortPass: -1, longPass: 1, throughPass: -1, cutIn: -1, keep: -1,
+      delay: -1, rushOut: -1, feint: -1, press: -1
+    },
+    skill: { name: 'エレガントセーブ', rank: '銀', description: '発動エリア：後中　/　発動条件：セービング時　/　セービング・反応速度UP' },
+    abilities: [
+      { name: '孤高(GK)', rank: '銀', description: '発動条件：常時　/　セービング・反応速度・1対1UP' },
+      { name: '広域の守護神', rank: '銀', description: '発動条件：好調　/　セービング・1対1UP' },
+      { name: '無限のアジリティ', rank: '銅', description: '発動条件：途中出場　/　スタミナ・敏捷性UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p441',
+    name: 'レニー・ヨロ(2026-2027)',
+    readingName: 'れにー・よろ',
+    category: 'DF',
+    mainPosition: 'CB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'フランス',
+    policy: 'ポゼッション',
+    playStyle: 'ストッパー',
+    playStyleLevel: 'Ⅱ',
+    overall: 7294,
+    maxOverall: 15571,
+    baseStats: { shoot: 937, pass: 1201, dribble: 1257, defense: 1409, physical: 1325, speed: 983 },
+    detailStats: {
+      shoot: { finishing: 285, power: 333, composure: 319 },
+      pass: { shortPass: 415, longPass: 409, accuracy: 377 },
+      dribble: { breakout: 421, keeping: 406, ballTouch: 430 },
+      defense: { tackle: 459, interception: 480, marking: 470 },
+      physical: { jumping: 456, contact: 438, stamina: 431 },
+      speed: { running: 495, agility: 488 }
+    },
+    maxEnhanced: {
+      overall: 15571,
+      baseStats: { shoot: 2434, pass: 2770, dribble: 2790, defense: 3014, physical: 2918, speed: 2029 },
+      detailStats: {
+        shoot: { finishing: 784, power: 832, composure: 818 },
+        pass: { shortPass: 938, longPass: 932, accuracy: 900 },
+        dribble: { breakout: 932, keeping: 917, ballTouch: 941 },
+        defense: { tackle: 994, interception: 1015, marking: 1005 },
+        physical: { jumping: 991, contact: 973, stamina: 954 },
+        speed: { running: 1018, agility: 1011 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: '熟練のインターセプト', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：パスカット時　/　パスカット・敏捷性UP' },
+    abilities: [
+      { name: '上空の寸断者', rank: '銀', description: '発動条件：好調　/　パスカット・ジャンプUP' },
+      { name: 'ランニングマーカー', rank: '銀', description: '発動条件：絶好調　/　マーク・走力UP' },
+      { name: 'パワーアジリティ', rank: '銅', description: '発動条件：途中出場　/　コンタクト・敏捷性UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p442',
+    name: 'ホセ・ガヤ(2026-2027)',
+    readingName: 'ほせ・がや',
+    category: 'DF',
+    mainPosition: 'LFB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'スペイン',
+    policy: 'リアクション',
+    playStyle: '攻撃的LFB',
+    playStyleLevel: 'Ⅱ',
+    overall: 7184,
+    maxOverall: 15407,
+    baseStats: { shoot: 1192, pass: 1318, dribble: 1471, defense: 1313, physical: 1170, speed: 940 },
+    detailStats: {
+      shoot: { finishing: 397, power: 383, composure: 412 },
+      pass: { shortPass: 436, longPass: 437, accuracy: 445 },
+      dribble: { breakout: 493, keeping: 487, ballTouch: 491 },
+      defense: { tackle: 439, interception: 441, marking: 433 },
+      physical: { jumping: 362, contact: 396, stamina: 412 },
+      speed: { running: 460, agility: 480 }
+    },
+    maxEnhanced: {
+      overall: 15407,
+      baseStats: { shoot: 2689, pass: 2887, dribble: 3004, defense: 2918, physical: 2739, speed: 2010 },
+      detailStats: {
+        shoot: { finishing: 896, power: 882, composure: 911 },
+        pass: { shortPass: 959, longPass: 960, accuracy: 968 },
+        dribble: { breakout: 1004, keeping: 998, ballTouch: 1002 },
+        defense: { tackle: 974, interception: 976, marking: 968 },
+        physical: { jumping: 873, contact: 919, stamina: 947 },
+        speed: { running: 995, agility: 1015 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: 'オープンスペースの演出家', rank: '銀', description: '発動エリア：中左右・後左右　/　発動条件：ドリブル時　/　突破力・キープ力・ロングパスUP　/　成功時に自身のロングパス発生確率UP' },
+    abilities: [
+      { name: '俊敏なタッチ', rank: '銀', description: '発動条件：絶好調　/　ボールタッチ・敏捷性UP' },
+      { name: '失わないドリブラー', rank: '銀', description: '発動条件：絶好調　/　突破力・キープ力UP' },
+      { name: 'スピードクラッシャー', rank: '銅', description: '発動条件：途中出場　/　タックル・走力UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p443',
+    name: 'フランシスコ・トリンコン(2026-2027)',
+    readingName: 'ふらんしすこ・とりんこん',
+    category: 'FW',
+    mainPosition: 'RW',
+    subPositions: ['RM'],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'ポルトガル',
+    policy: 'カウンター',
+    playStyle: 'ドリブラーRW',
+    subPlayStyles: ['ドリブラーRM'],
+    playStyleLevel: 'Ⅱ',
+    overall: 7318,
+    maxOverall: 15566,
+    baseStats: { shoot: 1348, pass: 1420, dribble: 1454, defense: 918, physical: 1130, speed: 879 },
+    detailStats: {
+      shoot: { finishing: 454, power: 427, composure: 467 },
+      pass: { shortPass: 471, longPass: 477, accuracy: 472 },
+      dribble: { breakout: 474, keeping: 489, ballTouch: 491 },
+      defense: { tackle: 310, interception: 313, marking: 295 },
+      physical: { jumping: 358, contact: 365, stamina: 407 },
+      speed: { running: 419, agility: 460 }
+    },
+    maxEnhanced: {
+      overall: 15566,
+      baseStats: { shoot: 2905, pass: 2989, dribble: 3047, defense: 2427, physical: 2675, speed: 1949 },
+      detailStats: {
+        shoot: { finishing: 977, power: 938, composure: 990 },
+        pass: { shortPass: 994, longPass: 1000, accuracy: 995 },
+        dribble: { breakout: 1009, keeping: 1024, ballTouch: 1014 },
+        defense: { tackle: 821, interception: 812, marking: 794 },
+        physical: { jumping: 869, contact: 876, stamina: 930 },
+        speed: { running: 954, agility: 995 }
+      }
+    },
+    playTendencies: {
+      attack: 2, defense: -1, dribble: 2, shoot: 1, longShoot: 0,
+      shortPass: 0, longPass: -1, throughPass: 0, cutIn: 1, keep: 1,
+      delay: -1, rushOut: 1, feint: 2, press: 0
+    },
+    skill: { name: 'スリップビート', rank: '銀', description: '発動エリア：前左右・中左右　/　発動条件：ドリブル時　/　突破力・キープ力UP　/　成功時に自身のショートパス発生確率UP' },
+    abilities: [
+      { name: '失わないドリブラー', rank: '銀', description: '発動条件：絶好調　/　突破力・キープ力UP' },
+      { name: '柔軟なロングパサー', rank: '銀', description: '発動条件：途中出場　/　ロングパス・ボールタッチUP' },
+      { name: '俊敏なキッカー', rank: '銅', description: '発動条件：好調　/　キック精度・敏捷性UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p444',
+    name: '守田英正(2026-2027)',
+    readingName: 'もりたひでまさ',
+    category: 'MF',
+    mainPosition: 'DM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: '日本',
+    policy: 'ムービング',
+    playStyle: 'セントラルDM',
+    playStyleLevel: 'Ⅲ',
+    overall: 7288,
+    maxOverall: 15439,
+    baseStats: { shoot: 1192, pass: 1410, dribble: 1390, defense: 1314, physical: 1242, speed: 757 },
+    detailStats: {
+      shoot: { finishing: 390, power: 402, composure: 400 },
+      pass: { shortPass: 475, longPass: 469, accuracy: 466 },
+      dribble: { breakout: 436, keeping: 461, ballTouch: 493 },
+      defense: { tackle: 434, interception: 462, marking: 418 },
+      physical: { jumping: 347, contact: 446, stamina: 449 },
+      speed: { running: 351, agility: 406 }
+    },
+    maxEnhanced: {
+      overall: 15439,
+      baseStats: { shoot: 2737, pass: 3015, dribble: 2923, defense: 2895, physical: 2811, speed: 1779 },
+      detailStats: {
+        shoot: { finishing: 901, power: 913, composure: 923 },
+        pass: { shortPass: 1010, longPass: 1004, accuracy: 1001 },
+        dribble: { breakout: 947, keeping: 972, ballTouch: 1004 },
+        defense: { tackle: 969, interception: 985, marking: 941 },
+        physical: { jumping: 858, contact: 969, stamina: 984 },
+        speed: { running: 862, agility: 917 }
+      }
+    },
+    playTendencies: {
+      attack: 0, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: '極上のショートパス', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：前中・中中のエリアに居る選手へのショートパス時　/　ショートパス・キック精度UP' },
+    abilities: [
+      { name: '精緻なパサー', rank: '銀', description: '発動条件：絶好調　/　ショートパス・キック精度UP' },
+      { name: 'ピッチの分断者', rank: '銀', description: '発動条件：絶好調　/　パスカット・スタミナUP' },
+      { name: '奪取のターゲットマン', rank: '銅', description: '発動条件：好調　/　キープ力・パスカットUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p445',
+    name: 'ジェレミ・ピノ(2026-2027)',
+    readingName: 'じぇれみ・ぴの',
+    category: 'FW',
+    mainPosition: 'LW',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'スペイン',
+    policy: 'ポゼッション',
+    playStyle: 'サイドアタッカーLW',
+    playStyleLevel: 'Ⅱ',
+    overall: 7291,
+    maxOverall: 15490,
+    baseStats: { shoot: 1349, pass: 1387, dribble: 1433, defense: 971, physical: 1068, speed: 930 },
+    detailStats: {
+      shoot: { finishing: 464, power: 427, composure: 458 },
+      pass: { shortPass: 469, longPass: 462, accuracy: 456 },
+      dribble: { breakout: 477, keeping: 470, ballTouch: 486 },
+      defense: { tackle: 319, interception: 331, marking: 321 },
+      physical: { jumping: 312, contact: 348, stamina: 408 },
+      speed: { running: 453, agility: 477 }
+    },
+    maxEnhanced: {
+      overall: 15490,
+      baseStats: { shoot: 2906, pass: 2956, dribble: 3026, defense: 2480, physical: 2613, speed: 2000 },
+      detailStats: {
+        shoot: { finishing: 987, power: 938, composure: 981 },
+        pass: { shortPass: 992, longPass: 985, accuracy: 979 },
+        dribble: { breakout: 1012, keeping: 1005, ballTouch: 1009 },
+        defense: { tackle: 830, interception: 830, marking: 820 },
+        physical: { jumping: 823, contact: 859, stamina: 931 },
+        speed: { running: 988, agility: 1012 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: -1, dribble: 1, shoot: 0, longShoot: 0,
+      shortPass: 0, longPass: 0, throughPass: 0, cutIn: -1, keep: 0,
+      delay: -1, rushOut: 2, feint: 1, press: 0
+    },
+    skill: { name: 'スリップビート', rank: '銀', description: '発動エリア：前左右・中左右　/　発動条件：ドリブル時　/　突破力・キープ力UP　/　成功時に自身のショートパス発生確率UP' },
+    abilities: [
+      { name: '技巧派ドリブラー', rank: '銀', description: '発動条件：途中出場　/　突破力・ボールタッチUP' },
+      { name: 'アジャイルターゲット', rank: '銀', description: '発動条件：途中出場　/　キープ力・敏捷性UP' },
+      { name: 'フィニッシュメイクセンス', rank: '銅', description: '発動条件：絶好調　/　決定力・ショートパスUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p446',
+    name: 'ニコラ・ペペ(2026-2027)',
+    readingName: 'にこら・ぺぺ',
+    category: 'FW',
+    mainPosition: 'RW',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'コートジボワール',
+    policy: 'リアクション',
+    playStyle: 'ワイドストライカーRW',
+    playStyleLevel: 'Ⅲ',
+    overall: 7305,
+    maxOverall: 15492,
+    baseStats: { shoot: 1316, pass: 1314, dribble: 1460, defense: 1042, physical: 1101, speed: 926 },
+    detailStats: {
+      shoot: { finishing: 462, power: 414, composure: 440 },
+      pass: { shortPass: 435, longPass: 433, accuracy: 446 },
+      dribble: { breakout: 489, keeping: 487, ballTouch: 484 },
+      defense: { tackle: 312, interception: 374, marking: 356 },
+      physical: { jumping: 321, contact: 375, stamina: 405 },
+      speed: { running: 453, agility: 473 }
+    },
+    maxEnhanced: {
+      overall: 15492,
+      baseStats: { shoot: 2873, pass: 2883, dribble: 3053, defense: 2551, physical: 2646, speed: 1996 },
+      detailStats: {
+        shoot: { finishing: 985, power: 925, composure: 963 },
+        pass: { shortPass: 958, longPass: 956, accuracy: 969 },
+        dribble: { breakout: 1024, keeping: 1022, ballTouch: 1007 },
+        defense: { tackle: 823, interception: 873, marking: 855 },
+        physical: { jumping: 832, contact: 886, stamina: 928 },
+        speed: { running: 988, agility: 1008 }
+      }
+    },
+    playTendencies: {
+      attack: 2, defense: -1, dribble: 2, shoot: 2, longShoot: 1,
+      shortPass: 0, longPass: -1, throughPass: 0, cutIn: 2, keep: 0,
+      delay: -1, rushOut: 1, feint: 1, press: 0
+    },
+    skill: { name: 'ジャックナイフ', rank: '銀', description: '発動エリア：前左右　/　発動条件：ドリブル時　/　突破力・キープ力UP　/　成功時に自身のシュート発生確率UP' },
+    abilities: [
+      { name: '俊敏なドリブラー', rank: '銀', description: '発動条件：好調　/　突破力・敏捷性UP' },
+      { name: '懐の深いボールタッチ', rank: '銀', description: '発動条件：絶好調　/　キープ力・ボールタッチUP' },
+      { name: '高速のキッカー', rank: '銅', description: '発動条件：絶好調　/　キック精度・走力UP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p447',
+    name: '旗手怜央(2026-2027)',
+    readingName: 'はたてれお',
+    category: 'MF',
+    mainPosition: 'DM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: '日本',
+    policy: 'カウンター',
+    playStyle: 'パサーDM',
+    playStyleLevel: 'Ⅱ',
+    overall: 7134,
+    maxOverall: 15301,
+    baseStats: { shoot: 1261, pass: 1419, dribble: 1426, defense: 1086, physical: 1103, speed: 962 },
+    detailStats: {
+      shoot: { finishing: 432, power: 406, composure: 423 },
+      pass: { shortPass: 472, longPass: 481, accuracy: 466 },
+      dribble: { breakout: 469, keeping: 468, ballTouch: 489 },
+      defense: { tackle: 372, interception: 371, marking: 343 },
+      physical: { jumping: 309, contact: 360, stamina: 434 },
+      speed: { running: 463, agility: 499 }
+    },
+    maxEnhanced: {
+      overall: 15301,
+      baseStats: { shoot: 2806, pass: 3024, dribble: 2959, defense: 2667, physical: 2672, speed: 1984 },
+      detailStats: {
+        shoot: { finishing: 943, power: 917, composure: 946 },
+        pass: { shortPass: 1007, longPass: 1016, accuracy: 1001 },
+        dribble: { breakout: 980, keeping: 979, ballTouch: 1000 },
+        defense: { tackle: 907, interception: 894, marking: 866 },
+        physical: { jumping: 820, contact: 883, stamina: 969 },
+        speed: { running: 974, agility: 1010 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 0, longPass: 2, throughPass: 1, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: '指令のロングフィード', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：LW・RW・LM・RMの選手へのロングパス時　/　ロングパス・キック精度UP　/　成功時に受け手のトラップ発生確率UP' },
+    abilities: [
+      { name: '機敏なロングパサー', rank: '銀', description: '発動条件：好調　/　ロングパス・敏捷性UP' },
+      { name: '俊敏なキッカー', rank: '銀', description: '発動条件：好調　/　キック精度・敏捷性UP' },
+      { name: '懐の深いボールタッチ', rank: '銅', description: '発動条件：絶好調　/　キープ力・ボールタッチUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p448',
+    name: 'ケニー・テテ(2026-2027)',
+    readingName: 'けにー・てて',
+    category: 'DF',
+    mainPosition: 'RFB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'オランダ',
+    policy: 'ムービング',
+    playStyle: '守備的RFB',
+    playStyleLevel: 'Ⅱ',
+    overall: 7136,
+    maxOverall: 15377,
+    baseStats: { shoot: 1158, pass: 1305, dribble: 1348, defense: 1450, physical: 1281, speed: 817 },
+    detailStats: {
+      shoot: { finishing: 378, power: 401, composure: 379 },
+      pass: { shortPass: 444, longPass: 431, accuracy: 430 },
+      dribble: { breakout: 444, keeping: 441, ballTouch: 463 },
+      defense: { tackle: 472, interception: 489, marking: 489 },
+      physical: { jumping: 402, contact: 446, stamina: 433 },
+      speed: { running: 413, agility: 404 }
+    },
+    maxEnhanced: {
+      overall: 15377,
+      baseStats: { shoot: 2655, pass: 2874, dribble: 2881, defense: 3055, physical: 2850, speed: 1887 },
+      detailStats: {
+        shoot: { finishing: 877, power: 900, composure: 878 },
+        pass: { shortPass: 967, longPass: 954, accuracy: 953 },
+        dribble: { breakout: 955, keeping: 952, ballTouch: 974 },
+        defense: { tackle: 1007, interception: 1024, marking: 1024 },
+        physical: { jumping: 913, contact: 969, stamina: 968 },
+        speed: { running: 948, agility: 939 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: '遮断のアクション', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：パスカット時　/　パスカットUP　/　成功時に自身のショートパス発生確率UP' },
+    abilities: [
+      { name: 'ボールスティーラー', rank: '銀', description: '発動条件：途中出場　/　タックル・パスカットUP' },
+      { name: '流麗なマーカー', rank: '銀', description: '発動条件：絶好調　/　ボールタッチ・マークUP' },
+      { name: '強靭なパサー', rank: '銅', description: '発動条件：絶好調　/　ショートパス・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p449',
+    name: 'ヘンリク・ムヒタリアン(2026-2027)',
+    readingName: 'へんりく・むひたりあん',
+    category: 'MF',
+    mainPosition: 'AM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'アルメニア',
+    policy: 'ポゼッション',
+    playStyle: 'パサーAM',
+    playStyleLevel: 'Ⅱ',
+    overall: 7399,
+    maxOverall: 15566,
+    baseStats: { shoot: 1309, pass: 1476, dribble: 1381, defense: 1231, physical: 1143, speed: 884 },
+    detailStats: {
+      shoot: { finishing: 456, power: 410, composure: 443 },
+      pass: { shortPass: 490, longPass: 501, accuracy: 485 },
+      dribble: { breakout: 458, keeping: 441, ballTouch: 482 },
+      defense: { tackle: 426, interception: 412, marking: 393 },
+      physical: { jumping: 338, contact: 365, stamina: 440 },
+      speed: { running: 431, agility: 453 }
+    },
+    maxEnhanced: {
+      overall: 15566,
+      baseStats: { shoot: 2854, pass: 3057, dribble: 2950, defense: 2776, physical: 2712, speed: 1918 },
+      detailStats: {
+        shoot: { finishing: 967, power: 921, composure: 966 },
+        pass: { shortPass: 1025, longPass: 1024, accuracy: 1008 },
+        dribble: { breakout: 981, keeping: 964, ballTouch: 1005 },
+        defense: { tackle: 949, interception: 923, marking: 904 },
+        physical: { jumping: 849, contact: 888, stamina: 975 },
+        speed: { running: 942, agility: 976 }
+      }
+    },
+    playTendencies: {
+      attack: 1, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 2, longPass: -1, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: 'キラーパス', rank: '銀', description: '発動エリア：前中・中中　/　発動条件：CFの位置に居る選手へのショートパス時　/　ショートパス・キック精度UP　/　成功時に受け手のシュート発生確率UP' },
+    abilities: [
+      { name: '精緻なパサー', rank: '銀', description: '発動条件：絶好調　/　ショートパス・キック精度UP' },
+      { name: '柔軟なロングパサー', rank: '銀', description: '発動条件：途中出場　/　ロングパス・ボールタッチUP' },
+      { name: '不屈のドリブル突破', rank: '銅', description: '発動条件：途中出場　/　突破力・スタミナUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p450',
+    name: 'アレックス・レミロ(2026-2027)',
+    readingName: 'あれっくす・れみろ',
+    category: 'GK',
+    mainPosition: 'GK',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'スペイン',
+    policy: 'リアクション',
+    playStyle: 'スイーパーGK',
+    playStyleLevel: 'Ⅲ',
+    overall: 7295,
+    maxOverall: 15592,
+    baseStats: { shoot: 884, pass: 1346, dribble: 1001, defense: 1408, physical: 1204, speed: 849 },
+    detailStats: {
+      shoot: { finishing: 266, power: 315, composure: 303 },
+      pass: { shortPass: 479, longPass: 457, accuracy: 410 },
+      dribble: { breakout: 331, keeping: 321, ballTouch: 349 },
+      defense: { tackle: 477, interception: 482, marking: 449 },
+      physical: { jumping: 410, contact: 418, stamina: 376 },
+      speed: { running: 406, agility: 443 }
+    },
+    maxEnhanced: {
+      overall: 15592,
+      baseStats: { shoot: 2345, pass: 2951, dribble: 2462, defense: 3013, physical: 2797, speed: 1871 },
+      detailStats: {
+        shoot: { finishing: 753, power: 802, composure: 790 },
+        pass: { shortPass: 1014, longPass: 992, accuracy: 945 },
+        dribble: { breakout: 818, keeping: 808, ballTouch: 836 },
+        defense: { tackle: 1012, interception: 1017, marking: 984 },
+        physical: { jumping: 945, contact: 953, stamina: 899 },
+        speed: { running: 917, agility: 954 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -2, shoot: -1, longShoot: -1,
+      shortPass: -1, longPass: 1, throughPass: -1, cutIn: -1, keep: -1,
+      delay: -1, rushOut: -1, feint: -1, press: -1
+    },
+    skill: { name: 'ラストハードル', rank: '銀', description: '発動エリア：後中　/　発動条件：セービング時　/　1対1・反応速度・セービングUP' },
+    abilities: [
+      { name: '不動の守護神', rank: '銀', description: '発動条件：途中出場　/　セービング・反応速度UP' },
+      { name: '長短のキック', rank: '銀', description: '発動条件：途中出場　/　ショートパス・ロングパスUP' },
+      { name: '強靭な砦', rank: '銅', description: '発動条件：絶好調　/　1対1・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p451',
+    name: 'ジョバンニ・ディ・ロレンツォ(2026-2027)',
+    readingName: 'じょばんに・でぃ・ろれんつぉ',
+    category: 'DF',
+    mainPosition: 'RFB',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'イタリア',
+    policy: 'カウンター',
+    playStyle: '攻撃的RFB',
+    playStyleLevel: 'Ⅲ',
+    overall: 7194,
+    maxOverall: 15398,
+    baseStats: { shoot: 1179, pass: 1224, dribble: 1260, defense: 1395, physical: 1455, speed: 920 },
+    detailStats: {
+      shoot: { finishing: 389, power: 412, composure: 378 },
+      pass: { shortPass: 412, longPass: 408, accuracy: 404 },
+      dribble: { breakout: 410, keeping: 418, ballTouch: 432 },
+      defense: { tackle: 486, interception: 453, marking: 456 },
+      physical: { jumping: 489, contact: 476, stamina: 490 },
+      speed: { running: 471, agility: 449 }
+    },
+    maxEnhanced: {
+      overall: 15398,
+      baseStats: { shoot: 2676, pass: 2793, dribble: 2793, defense: 3000, physical: 3024, speed: 1990 },
+      detailStats: {
+        shoot: { finishing: 888, power: 911, composure: 877 },
+        pass: { shortPass: 935, longPass: 931, accuracy: 927 },
+        dribble: { breakout: 921, keeping: 929, ballTouch: 943 },
+        defense: { tackle: 1021, interception: 988, marking: 991 },
+        physical: { jumping: 1000, contact: 999, stamina: 1025 },
+        speed: { running: 1006, agility: 984 }
+      }
+    },
+    playTendencies: {
+      attack: -1, defense: 1, dribble: -1, shoot: -1, longShoot: -1,
+      shortPass: 0, longPass: 0, throughPass: -1, cutIn: -1, keep: -1,
+      delay: 0, rushOut: -1, feint: -1, press: 1
+    },
+    skill: { name: 'チェーンカッター', rank: '銀', description: '発動エリア：中左中右・後左中右　/　発動条件：タックル時　/　タックル・コンタクト・マークUP' },
+    abilities: [
+      { name: 'エアバトラー', rank: '銀', description: '発動条件：絶好調　/　タックル・ジャンプUP' },
+      { name: 'ムービングウォール', rank: '銀', description: '発動条件：好調　/　コンタクト・スタミナUP' },
+      { name: 'ランニングマーカー', rank: '銀', description: '発動条件：絶好調　/　マーク・走力UP' }
+    ],
+    avatarUrl: ''
   }
   ]
 );
