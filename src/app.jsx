@@ -57,12 +57,13 @@ const PLAY_STYLES = [
   "ストッパー",
   "組立CB",
   "スプリントCB",
+  "ハードマーカーCB",
   "守備的LFB",
   "守備的RFB",
   "クリエイティブLFB",
   "攻撃的LFB",
   "攻撃的RFB",
-  "ハードマーカー",
+  "ハードマーカーDM",
   "セントラルDM",
   "パサーDM",
   "ドリブラーLM",
@@ -1099,7 +1100,38 @@ const PLAYER_IMAGE_MAP = {
   "p448": "KENNY_TETE_2026_IMAGE",
   "p449": "HENRIKH_MKHITARYAN_2026_IMAGE",
   "p450": "ALEX_REMIRO_2026_IMAGE",
-  "p451": "GIOVANNI_DI_LORENZO_2026_IMAGE"
+  "p451": "GIOVANNI_DI_LORENZO_2026_IMAGE",
+  "p452": "LEO_CEARA_2026_IMAGE",
+  "p453": "YUTA_MATSUMURA_2026_IMAGE",
+  "p454": "KENTO_MISAO_2026_IMAGE",
+  "p455": "ARATA_WATANABE_2026_IMAGE",
+  "p456": "TAISHI_SEMBA_2026_IMAGE",
+  "p457": "YOSHIKI_TORIKAI_2026_IMAGE",
+  "p458": "YUTA_MIYAMOTO_2026_IMAGE",
+  "p459": "TAKURO_KANEKO_2026_IMAGE",
+  "p460": "SHUSAKU_NISHIKAWA_2026_IMAGE",
+  "p461": "JOSE_SUAREZ_2026_IMAGE",
+  "p462": "KOKI_YONEKURA_2026_IMAGE",
+  "p463": "TAKUMI_TSUKUI_2026_IMAGE",
+  "p464": "NOBUTERU_NAKAGAWA_2026_IMAGE",
+  "p465": "YUSUKE_SEGAWA_2026_IMAGE",
+  "p466": "KOKI_KUMASAKA_2026_IMAGE",
+  "p467": "ALEXANDER_SCHOLZ_2026_IMAGE",
+  "p468": "TAKAHIRO_KO_2026_IMAGE",
+  "p469": "KEIN_SATO_2026_IMAGE",
+  "p470": "REI_HIRAKAWA_2026_IMAGE",
+  "p471": "NAOKI_HAYASHI_2026_IMAGE",
+  "p472": "KAITO_SUZUKI_2026_IMAGE",
+  "p473": "KOKI_OGAWA_2026_2027_IMAGE",
+  "p474": "HOTAKA_NAKAMURA_2026_IMAGE",
+  "p475": "HIROYUKI_MAE_2026_IMAGE",
+  "p476": "KENTO_TACHIBANADA_2026_IMAGE",
+  "p477": "YU_KOBAYASHI_2026_IMAGE",
+  "p478": "MARCINHO_2026_IMAGE",
+  "p479": "KAINA_TANIMURA_2026_IMAGE",
+  "p480": "TAISEI_INOUE_2026_IMAGE",
+  "p481": "SHIN_MIIDERA_2026_IMAGE",
+  "p482": "TOGO_UMEDA_2026_IMAGE"
 };
 
 const getPlayerAvatarUrl = (player) => {
@@ -1679,7 +1711,7 @@ function checkSingleBonusMatch(player, rawStyle) {
   if (s === 'ラインブレイカー') return pStyle === 'ラインブレイカー';
   if (s === 'ポストプレイヤー') return pStyle === 'ポストプレイヤー';
   if (s === 'アタッカー') return pStyle === 'アタッカー';
-  if (s === 'ハードマーカー') return pStyle === 'ハードマーカー';
+  if (s.startsWith('ハードマーカー')) return pStyle.startsWith('ハードマーカー');
   if (s === 'ストッパー') return pStyle === 'ストッパー';
   if (s === 'スプリントcb') return pStyle === 'スプリントcb';
   if (s === '組立cb') return pStyle === '組立cb';
@@ -4745,7 +4777,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
         { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%', requiredStyle: 'スプリントCB', minLevel: 2 },
         { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%' },
-        { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%', requiredStyle: 'ハードマーカー', minLevel: 2 },
+        { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%', requiredStyle: 'ハードマーカーDM', minLevel: 2 },
         { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
         { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
         { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%', requiredStyle: 'サイドアタッカーLW', minLevel: 3 },
@@ -4762,7 +4794,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
         { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%', requiredStyle: 'ストッパー', minLevel: 2 },
         { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
-        { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%', requiredStyle: 'ハードマーカー', minLevel: 2 },
+        { id: 5, pos: 'DM', label: 'LDM', top: '54%', left: '38%', requiredStyle: 'ハードマーカーDM', minLevel: 2 },
         { id: 6, pos: 'DM', label: 'RDM', top: '54%', left: '62%', requiredStyle: 'セントラルDM', minLevel: 3 },
         { id: 7, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
         { id: 8, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
@@ -4853,7 +4885,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
         { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%', requiredStyle: 'ストッパー', minLevel: 2 },
         { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
-        { id: 6, pos: 'DM', label: 'LDM', top: '54%', left: '36%', requiredStyle: 'ハードマーカー', minLevel: 3 },
+        { id: 6, pos: 'DM', label: 'LDM', top: '54%', left: '36%', requiredStyle: 'ハードマーカーDM', minLevel: 3 },
         { id: 7, pos: 'DM', label: 'RDM', top: '54%', left: '64%' },
         { id: 8, pos: 'AM', label: 'LAM', top: '35%', left: '32%' },
         { id: 9, pos: 'AM', label: 'RAM', top: '35%', left: '68%' },
@@ -5015,7 +5047,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         { id: 3, pos: 'CB', label: 'LCB', top: '73%', left: '38%' },
         { id: 4, pos: 'CB', label: 'RCB', top: '73%', left: '62%' },
         { id: 5, pos: 'RFB', label: 'RFB', top: '70%', left: '84%' },
-        { id: 6, pos: 'DM', label: 'LDM', top: '54%', left: '36%', requiredStyle: 'ハードマーカー', minLevel: 2 },
+        { id: 6, pos: 'DM', label: 'LDM', top: '54%', left: '36%', requiredStyle: 'ハードマーカーDM', minLevel: 2 },
         { id: 7, pos: 'DM', label: 'RDM', top: '54%', left: '64%' },
         { id: 8, pos: 'AM', label: 'AM', top: '34%', left: '50%' },
         { id: 9, pos: 'LW', label: 'LW', top: '18%', left: '20%', requiredStyle: 'ドリブラーLW', minLevel: 3 },
@@ -5266,7 +5298,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         { id: 2, pos: 'CB', label: 'LCB', top: '72%', left: '26%' },
         { id: 3, pos: 'CB', label: 'CB', top: '74%', left: '50%' },
         { id: 4, pos: 'CB', label: 'RCB', top: '72%', left: '74%' },
-        { id: 5, pos: 'DM', label: 'LDM', top: '56%', left: '38%', requiredStyle: 'ハードマーカー', minLevel: 2 },
+        { id: 5, pos: 'DM', label: 'LDM', top: '56%', left: '38%', requiredStyle: 'ハードマーカーDM', minLevel: 2 },
         { id: 6, pos: 'DM', label: 'RDM', top: '56%', left: '62%' },
         { id: 7, pos: 'LM', label: 'LM', top: '40%', left: '18%' },
         { id: 8, pos: 'AM', label: 'AM', top: '34%', left: '50%' },
