@@ -5778,16 +5778,59 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
     return false;
   }, [activeSlotModal]);
 
-  // 最大強化トグル対応の動的表示マップ
+  // 適正外ポジション判定＆全能力45％ダウン補正ヘルパー
+  const isPlayerEligibleForPos = (p, slotPos) => {
+    if (!p || !slotPos) return true;
+    return isPositionMatch(p.mainPosition, slotPos) || (p.subPositions && p.subPositions.some(sp => isPositionMatch(sp, slotPos)));
+  };
+
+  const applyOutOfPositionPenalty = (player, slotPos) => {
+    if (!player || !slotPos || isPlayerEligibleForPos(player, slotPos)) return player;
+    const scale = 0.55; // 適正外ポジションは全能力45％ダウン
+    const scaleObj = (obj) => {
+      if (!obj) return obj;
+      const res = {};
+      Object.keys(obj).forEach(k => {
+        const v = obj[k];
+        if (v && typeof v === 'object') {
+          res[k] = scaleObj(v);
+        } else if (typeof v === 'number') {
+          res[k] = Math.floor(v * scale);
+        } else {
+          res[k] = v;
+        }
+      });
+      return res;
+    };
+    return {
+      ...player,
+      overall: Math.floor((player.overall || 0) * scale),
+      baseStats: scaleObj(player.baseStats),
+      detailStats: scaleObj(player.detailStats),
+      isOutOfPosition: true
+    };
+  };
+
+  // 最大強化トグル・適正外ポジション補正対応の動的表示マップ
   const displaySquadMap = useMemo(() => {
     const map = {};
-    Object.keys(squadMap).forEach(key => {
-      if (squadMap[key]) {
-        map[key] = builderMaxEnhanced ? getAdjustedPlayer(squadMap[key], '☆5', true) : squadMap[key];
-      }
-    });
+    if (selectedFormation && selectedFormation.slots) {
+      selectedFormation.slots.forEach(slot => {
+        const raw = squadMap[slot.id];
+        if (raw) {
+          const adj = builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
+          map[slot.id] = applyOutOfPositionPenalty(adj, slot.pos);
+        }
+      });
+    } else {
+      Object.keys(squadMap).forEach(key => {
+        if (squadMap[key]) {
+          map[key] = builderMaxEnhanced ? getAdjustedPlayer(squadMap[key], '☆5', true) : squadMap[key];
+        }
+      });
+    }
     return map;
-  }, [squadMap, builderMaxEnhanced]);
+  }, [squadMap, builderMaxEnhanced, selectedFormation]);
 
   const displayBenchMap = useMemo(() => {
     const map = {};
@@ -5814,12 +5857,18 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       'selecaoDasQuinas26': 'ポルトガル'
     };
 
+    const getBasePlayerName = (name) => String(name || '').replace(/[\(（][^\)）]*[\)）]/g, '').replace(/[\s　・＝=]+/g, '').trim();
+
     const buildSquadForPolicy = (pol, forceCombo) => {
       const activeCombo = (forceCombo && targetCombo) ? targetCombo : null;
       const targetNation = activeCombo ? (NATIONAL_TEAM_BONUS_COMBOS[activeCombo.id] || null) : null;
 
       const newSquad = {};
       const usedIds = new Set();
+      const usedBaseNames = new Set();
+      const isPlayerUsed = (p) => usedIds.has(p.id) || usedBaseNames.has(getBasePlayerName(p.name));
+      const markPlayerUsed = (p) => { usedIds.add(p.id); usedBaseNames.add(getBasePlayerName(p.name)); };
+      const unmarkPlayerUsed = (p) => { usedIds.delete(p.id); usedBaseNames.delete(getBasePlayerName(p.name)); };
 
       const calcExactOverall = (sq) => {
         const starters = Object.values(sq).filter(Boolean).map(p => getAdjustedPlayer(p, '☆5', true));
@@ -5875,7 +5924,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         targetFmt.slots.forEach(slot => {
           if (slot.requiredStyle) {
             const candidates = players.filter(p => {
-              if (usedIds.has(p.id)) return false;
+              if (isPlayerUsed(p)) return false;
               if (!isPosEligible(p, slot.pos)) return false;
               return checkPlayStyleRequirement(p, slot.requiredStyle, slot.minLevel);
             });
@@ -5884,7 +5933,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               scored.sort((a, b) => b.score - a.score);
               const best = scored[0].player;
               newSquad[slot.id] = best;
-              usedIds.add(best.id);
+              markPlayerUsed(best);
             }
           }
         });
@@ -5892,13 +5941,13 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
 
       targetFmt.slots.forEach(slot => {
         if (newSquad[slot.id]) return;
-        const candidates = players.filter(p => !usedIds.has(p.id) && isPosEligible(p, slot.pos));
+        const candidates = players.filter(p => !isPlayerUsed(p) && isPosEligible(p, slot.pos));
         if (candidates.length === 0) return;
         const scored = candidates.map(p => ({ player: p, score: evaluateCandidateForSlot(slot, p) }));
         scored.sort((a, b) => b.score - a.score);
         const best = scored[0].player;
         newSquad[slot.id] = best;
-        usedIds.add(best.id);
+        markPlayerUsed(best);
       });
 
       let bestSquadOverall = calcExactOverall(newSquad);
@@ -5912,7 +5961,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         targetFmt.slots.forEach(slot => {
           let currentP = newSquad[slot.id];
           if (!currentP) return;
-          const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+          const curBase = getBasePlayerName(currentP.name);
+          const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === curBase && p.id !== currentP.id));
 
           unusedCandidates.forEach(candP => {
             if (slot.requiredStyle && !checkPlayStyleRequirement(candP, slot.requiredStyle, slot.minLevel)) return;
@@ -5922,8 +5972,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
             const testOverall = calcExactOverall(newSquad);
             if (testOverall > bestSquadOverall) {
               bestSquadOverall = testOverall;
-              usedIds.delete(currentP.id);
-              usedIds.add(candP.id);
+              unmarkPlayerUsed(currentP);
+              markPlayerUsed(candP);
               currentP = candP;
               improved = true;
             } else {
@@ -5959,17 +6009,18 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         });
 
         targetFmt.slots.forEach(slotA => {
-          const pA = newSquad[slotA.id];
-          if (!pA) return;
-          targetFmt.slots.forEach(slotB => {
-            if (slotA.id === slotB.id) return;
+          if (!newSquad[slotA.id]) return;
+          for (const slotB of targetFmt.slots) {
+            const pA = newSquad[slotA.id];
+            if (!pA || slotA.id === slotB.id) continue;
             const pB = newSquad[slotB.id];
-            if (!pB) return;
+            if (!pB) continue;
 
             const pAEligibleB = (!slotB.requiredStyle || checkPlayStyleRequirement(pA, slotB.requiredStyle, slotB.minLevel)) && isPosEligible(pA, slotB.pos);
-            if (!pAEligibleB) return;
+            if (!pAEligibleB) continue;
 
-            const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+            const pBBase = getBasePlayerName(pB.name);
+            const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === pBBase && p.id !== pB.id));
             for (const cand of unusedCandidates) {
               const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
               if (!candEligibleA) continue;
@@ -5979,8 +6030,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               const testOverall = calcExactOverall(newSquad);
               if (testOverall > bestSquadOverall) {
                 bestSquadOverall = testOverall;
-                usedIds.delete(pB.id);
-                usedIds.add(cand.id);
+                unmarkPlayerUsed(pB);
+                markPlayerUsed(cand);
                 improved = true;
                 break;
               } else {
@@ -5988,50 +6039,53 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
                 newSquad[slotB.id] = pB;
               }
             }
-          });
+          }
         });
 
         // 3スロット循環シフト探索 (例: RWにデンベレ, LWにバルコラ, AMにドゥエ等の複合入れ替え)
         targetFmt.slots.forEach(slotA => {
-          const pA = newSquad[slotA.id];
-          if (!pA) return;
-          targetFmt.slots.forEach(slotB => {
-            if (slotA.id === slotB.id) return;
+          if (!newSquad[slotA.id]) return;
+          for (const slotB of targetFmt.slots) {
+            const pA = newSquad[slotA.id];
+            if (!pA || slotA.id === slotB.id) continue;
             const pB = newSquad[slotB.id];
-            if (!pB) return;
+            if (!pB) continue;
             const pAEligibleB = (!slotB.requiredStyle || checkPlayStyleRequirement(pA, slotB.requiredStyle, slotB.minLevel)) && isPosEligible(pA, slotB.pos);
-            if (!pAEligibleB) return;
+            if (!pAEligibleB) continue;
 
-            targetFmt.slots.forEach(slotC => {
-              if (slotC.id === slotA.id || slotC.id === slotB.id) return;
+            for (const slotC of targetFmt.slots) {
+              const curA = newSquad[slotA.id];
+              const curB = newSquad[slotB.id];
+              if (!curA || !curB || slotC.id === slotA.id || slotC.id === slotB.id) continue;
               const pC = newSquad[slotC.id];
-              if (!pC) return;
-              const pBEligibleC = (!slotC.requiredStyle || checkPlayStyleRequirement(pB, slotC.requiredStyle, slotC.minLevel)) && isPosEligible(pB, slotC.pos);
-              if (!pBEligibleC) return;
+              if (!pC) continue;
+              const pBEligibleC = (!slotC.requiredStyle || checkPlayStyleRequirement(curB, slotC.requiredStyle, slotC.minLevel)) && isPosEligible(curB, slotC.pos);
+              if (!pBEligibleC) continue;
 
-              const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+              const pCBase = getBasePlayerName(pC.name);
+              const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === pCBase && p.id !== pC.id));
               for (const cand of unusedCandidates) {
                 const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
                 if (!candEligibleA) continue;
 
                 newSquad[slotA.id] = cand;
-                newSquad[slotB.id] = pA;
-                newSquad[slotC.id] = pB;
+                newSquad[slotB.id] = curA;
+                newSquad[slotC.id] = curB;
                 const testOverall = calcExactOverall(newSquad);
                 if (testOverall > bestSquadOverall) {
                   bestSquadOverall = testOverall;
-                  usedIds.delete(pC.id);
-                  usedIds.add(cand.id);
+                  unmarkPlayerUsed(pC);
+                  markPlayerUsed(cand);
                   improved = true;
                   break;
                 } else {
-                  newSquad[slotA.id] = pA;
-                  newSquad[slotB.id] = pB;
+                  newSquad[slotA.id] = curA;
+                  newSquad[slotB.id] = curB;
                   newSquad[slotC.id] = pC;
                 }
               }
-            });
-          });
+            }
+          }
         });
       }
 
@@ -6043,13 +6097,14 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       };
 
       const remaining = players
-        .filter(p => !usedIds.has(p.id))
+        .filter(p => !isPlayerUsed(p))
         .sort((a, b) => getEffVal(b) - getEffVal(a));
 
       const newBench = {};
-      for (let i = 0; i < Math.min(12, remaining.length); i++) {
-        newBench[i] = remaining[i];
-        usedIds.add(remaining[i].id);
+      for (let i = 0; i < remaining.length && Object.keys(newBench).length < 12; i++) {
+        if (isPlayerUsed(remaining[i])) continue;
+        newBench[Object.keys(newBench).length] = remaining[i];
+        markPlayerUsed(remaining[i]);
       }
 
       return {
@@ -6088,12 +6143,18 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       'selecaoDasQuinas26': 'ポルトガル'
     };
 
+    const getBasePlayerName = (name) => String(name || '').replace(/[\(（][^\)）]*[\)）]/g, '').replace(/[\s　・＝=]+/g, '').trim();
+
     const buildUnifiedSquadForPolicy = (pol) => {
       const activeCombo = targetCombo;
       const targetNation = activeCombo ? (NATIONAL_TEAM_BONUS_COMBOS[activeCombo.id] || null) : null;
 
       const newSquad = {};
       const usedIds = new Set();
+      const usedBaseNames = new Set();
+      const isPlayerUsed = (p) => usedIds.has(p.id) || usedBaseNames.has(getBasePlayerName(p.name));
+      const markPlayerUsed = (p) => { usedIds.add(p.id); usedBaseNames.add(getBasePlayerName(p.name)); };
+      const unmarkPlayerUsed = (p) => { usedIds.delete(p.id); usedBaseNames.delete(getBasePlayerName(p.name)); };
 
       const calcExactOverall = (sq) => {
         const starters = Object.values(sq).filter(Boolean).map(p => getAdjustedPlayer(p, '☆5', true));
@@ -6148,16 +6209,16 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       if (activeCombo) {
         targetFmt.slots.forEach(slot => {
           if (slot.requiredStyle) {
-            let candidates = players.filter(p => !usedIds.has(p.id) && p.policy === pol && isPosEligible(p, slot.pos) && checkPlayStyleRequirement(p, slot.requiredStyle, slot.minLevel));
+            let candidates = players.filter(p => !isPlayerUsed(p) && p.policy === pol && isPosEligible(p, slot.pos) && checkPlayStyleRequirement(p, slot.requiredStyle, slot.minLevel));
             if (candidates.length === 0) {
-              candidates = players.filter(p => !usedIds.has(p.id) && isPosEligible(p, slot.pos) && checkPlayStyleRequirement(p, slot.requiredStyle, slot.minLevel));
+              candidates = players.filter(p => !isPlayerUsed(p) && isPosEligible(p, slot.pos) && checkPlayStyleRequirement(p, slot.requiredStyle, slot.minLevel));
             }
             if (candidates.length > 0) {
               const scored = candidates.map(p => ({ player: p, score: evaluateCandidateForSlot(slot, p) }));
               scored.sort((a, b) => b.score - a.score);
               const best = scored[0].player;
               newSquad[slot.id] = best;
-              usedIds.add(best.id);
+              markPlayerUsed(best);
             }
           }
         });
@@ -6165,16 +6226,16 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
 
       targetFmt.slots.forEach(slot => {
         if (newSquad[slot.id]) return;
-        let candidates = players.filter(p => !usedIds.has(p.id) && p.policy === pol && isPosEligible(p, slot.pos));
+        let candidates = players.filter(p => !isPlayerUsed(p) && p.policy === pol && isPosEligible(p, slot.pos));
         if (candidates.length === 0) {
-          candidates = players.filter(p => !usedIds.has(p.id) && isPosEligible(p, slot.pos));
+          candidates = players.filter(p => !isPlayerUsed(p) && isPosEligible(p, slot.pos));
         }
         if (candidates.length === 0) return;
         const scored = candidates.map(p => ({ player: p, score: evaluateCandidateForSlot(slot, p) }));
         scored.sort((a, b) => b.score - a.score);
         const best = scored[0].player;
         newSquad[slot.id] = best;
-        usedIds.add(best.id);
+        markPlayerUsed(best);
       });
 
       let bestSquadOverall = calcExactOverall(newSquad);
@@ -6188,7 +6249,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         targetFmt.slots.forEach(slot => {
           let currentP = newSquad[slot.id];
           if (!currentP) return;
-          const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+          const curBase = getBasePlayerName(currentP.name);
+          const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === curBase && p.id !== currentP.id));
 
           for (const candP of unusedCandidates) {
             if (slot.requiredStyle && !checkPlayStyleRequirement(candP, slot.requiredStyle, slot.minLevel)) continue;
@@ -6199,8 +6261,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
             const testOverall = calcExactOverall(newSquad);
             if (testOverall > bestSquadOverall) {
               bestSquadOverall = testOverall;
-              usedIds.delete(currentP.id);
-              usedIds.add(candP.id);
+              unmarkPlayerUsed(currentP);
+              markPlayerUsed(candP);
               currentP = candP;
               improved = true;
               break;
@@ -6237,17 +6299,18 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         });
 
         targetFmt.slots.forEach(slotA => {
-          let pA = newSquad[slotA.id];
-          if (!pA) return;
-          targetFmt.slots.forEach(slotB => {
-            if (slotA.id === slotB.id) return;
-            let pB = newSquad[slotB.id];
-            if (!pB) return;
+          if (!newSquad[slotA.id]) return;
+          for (const slotB of targetFmt.slots) {
+            const pA = newSquad[slotA.id];
+            if (!pA || slotA.id === slotB.id) continue;
+            const pB = newSquad[slotB.id];
+            if (!pB) continue;
 
             const pAEligibleB = (!slotB.requiredStyle || checkPlayStyleRequirement(pA, slotB.requiredStyle, slotB.minLevel)) && isPosEligible(pA, slotB.pos);
-            if (!pAEligibleB) return;
+            if (!pAEligibleB) continue;
 
-            const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+            const pBBase = getBasePlayerName(pB.name);
+            const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === pBBase && p.id !== pB.id));
             for (const cand of unusedCandidates) {
               const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
               if (!candEligibleA) continue;
@@ -6258,8 +6321,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               const testOverall = calcExactOverall(newSquad);
               if (testOverall > bestSquadOverall) {
                 bestSquadOverall = testOverall;
-                usedIds.delete(pB.id);
-                usedIds.add(cand.id);
+                unmarkPlayerUsed(pB);
+                markPlayerUsed(cand);
                 improved = true;
                 break;
               } else {
@@ -6267,50 +6330,53 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
                 newSquad[slotB.id] = pB;
               }
             }
-          });
+          }
         });
 
         // 3スロット循環シフト探索 (例: RWにデンベレ, LWにバルコラ, AMにドゥエ等の複合入れ替え)
         targetFmt.slots.forEach(slotA => {
-          const pA = newSquad[slotA.id];
-          if (!pA) return;
-          targetFmt.slots.forEach(slotB => {
-            if (slotA.id === slotB.id) return;
+          if (!newSquad[slotA.id]) return;
+          for (const slotB of targetFmt.slots) {
+            const pA = newSquad[slotA.id];
+            if (!pA || slotA.id === slotB.id) continue;
             const pB = newSquad[slotB.id];
-            if (!pB) return;
+            if (!pB) continue;
             const pAEligibleB = (!slotB.requiredStyle || checkPlayStyleRequirement(pA, slotB.requiredStyle, slotB.minLevel)) && isPosEligible(pA, slotB.pos);
-            if (!pAEligibleB) return;
+            if (!pAEligibleB) continue;
 
-            targetFmt.slots.forEach(slotC => {
-              if (slotC.id === slotA.id || slotC.id === slotB.id) return;
+            for (const slotC of targetFmt.slots) {
+              const curA = newSquad[slotA.id];
+              const curB = newSquad[slotB.id];
+              if (!curA || !curB || slotC.id === slotA.id || slotC.id === slotB.id) continue;
               const pC = newSquad[slotC.id];
-              if (!pC) return;
-              const pBEligibleC = (!slotC.requiredStyle || checkPlayStyleRequirement(pB, slotC.requiredStyle, slotC.minLevel)) && isPosEligible(pB, slotC.pos);
-              if (!pBEligibleC) return;
+              if (!pC) continue;
+              const pBEligibleC = (!slotC.requiredStyle || checkPlayStyleRequirement(curB, slotC.requiredStyle, slotC.minLevel)) && isPosEligible(curB, slotC.pos);
+              if (!pBEligibleC) continue;
 
-              const unusedCandidates = players.filter(p => !usedIds.has(p.id));
+              const pCBase = getBasePlayerName(pC.name);
+              const unusedCandidates = players.filter(p => !isPlayerUsed(p) || (getBasePlayerName(p.name) === pCBase && p.id !== pC.id));
               for (const cand of unusedCandidates) {
                 const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
                 if (!candEligibleA) continue;
 
                 newSquad[slotA.id] = cand;
-                newSquad[slotB.id] = pA;
-                newSquad[slotC.id] = pB;
+                newSquad[slotB.id] = curA;
+                newSquad[slotC.id] = curB;
                 const testOverall = calcExactOverall(newSquad);
                 if (testOverall > bestSquadOverall) {
                   bestSquadOverall = testOverall;
-                  usedIds.delete(pC.id);
-                  usedIds.add(cand.id);
+                  unmarkPlayerUsed(pC);
+                  markPlayerUsed(cand);
                   improved = true;
                   break;
                 } else {
-                  newSquad[slotA.id] = pA;
-                  newSquad[slotB.id] = pB;
+                  newSquad[slotA.id] = curA;
+                  newSquad[slotB.id] = curB;
                   newSquad[slotC.id] = pC;
                 }
               }
-            });
-          });
+            }
+          }
         });
       }
 
@@ -6322,13 +6388,14 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       };
 
       const remaining = players
-        .filter(p => !usedIds.has(p.id))
+        .filter(p => !isPlayerUsed(p))
         .sort((a, b) => getEffVal(b) - getEffVal(a));
 
       const newBench = {};
-      for (let i = 0; i < Math.min(12, remaining.length); i++) {
-        newBench[i] = remaining[i];
-        usedIds.add(remaining[i].id);
+      for (let i = 0; i < remaining.length && Object.keys(newBench).length < 12; i++) {
+        if (isPlayerUsed(remaining[i])) continue;
+        newBench[Object.keys(newBench).length] = remaining[i];
+        markPlayerUsed(remaining[i]);
       }
 
       const startersList = Object.values(newSquad).filter(Boolean);
@@ -6488,11 +6555,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       if (hasNeuer2026) {
         const targetDefPos = ['GK', 'LFB', 'RFB', 'CB'];
         const defStarters = selectedFormation.slots
-          .filter(slot => targetDefPos.includes(slot.pos) && squadMap[slot.id])
-          .map(slot => {
-            const raw = squadMap[slot.id];
-            return builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
-          })
+          .filter(slot => targetDefPos.includes(slot.pos) && displaySquadMap[slot.id])
+          .map(slot => displaySquadMap[slot.id])
           .filter(p => p.policy === 'リアクション');
 
         ['コンタクト', '走力'].forEach(statName => {
@@ -6513,11 +6577,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       if (hasMbappe2026) {
         const targetFwPos = ['CF', 'LW', 'RW'];
         const fwMovingStarters = selectedFormation.slots
-          .filter(slot => targetFwPos.includes(slot.pos) && squadMap[slot.id])
-          .map(slot => {
-            const raw = squadMap[slot.id];
-            return builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
-          })
+          .filter(slot => targetFwPos.includes(slot.pos) && displaySquadMap[slot.id])
+          .map(slot => displaySquadMap[slot.id])
           .filter(p => p.policy === 'ムービング');
 
         ['突破力', '走力'].forEach(statName => {
@@ -6538,11 +6599,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       if (hasRonaldo2026) {
         const targetFwPos = ['CF', 'LW', 'RW'];
         const fwCounterStarters = selectedFormation.slots
-          .filter(slot => targetFwPos.includes(slot.pos) && squadMap[slot.id])
-          .map(slot => {
-            const raw = squadMap[slot.id];
-            return builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
-          })
+          .filter(slot => targetFwPos.includes(slot.pos) && displaySquadMap[slot.id])
+          .map(slot => displaySquadMap[slot.id])
           .filter(p => p.policy === 'カウンター');
 
         ['冷静さ', '突破力'].forEach(statName => {
@@ -6563,11 +6621,8 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
       if (hasEndoWataru) {
         const targetDefMidPos = ['DM', 'CB'];
         const dmCbPossessionStarters = selectedFormation.slots
-          .filter(slot => targetDefMidPos.includes(slot.pos) && squadMap[slot.id])
-          .map(slot => {
-            const raw = squadMap[slot.id];
-            return builderMaxEnhanced ? getAdjustedPlayer(raw, '☆5', true) : raw;
-          })
+          .filter(slot => targetDefMidPos.includes(slot.pos) && displaySquadMap[slot.id])
+          .map(slot => displaySquadMap[slot.id])
           .filter(p => p.policy === 'ポゼッション');
 
         ['マーク', 'コンタクト'].forEach(statName => {
@@ -7591,7 +7646,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
 
                   <div className="mt-1 bg-slate-950/90 px-1.5 py-0.5 rounded-md border border-slate-800 text-center max-w-[70px] sm:max-w-[100px] shadow">
                     <div className="text-[7px] sm:text-[9px] font-black text-white truncate">{player.name}</div>
-                    <div className="text-[6px] sm:text-[8px] font-bold text-[#00FF66] truncate">{slot.label}{!isPositionMatch(player.mainPosition, slot.pos) && <span className="text-amber-300 ml-0.5 text-[6px] font-bold">(サブ)</span>}</div>
+                    <div className="text-[6px] sm:text-[8px] font-bold text-[#00FF66] truncate">{slot.label}{player.isOutOfPosition ? <span className="text-red-400 ml-0.5 text-[6px] font-bold">(適正外-45%)</span> : (!isPositionMatch(player.mainPosition, slot.pos) && <span className="text-amber-300 ml-0.5 text-[6px] font-bold">(サブ)</span>)}</div>
                   </div>
                 </div>
               ) : (
