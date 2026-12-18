@@ -184,6 +184,12 @@ const FlagIcon = ({ nationality, className = "w-4 h-3 inline-block object-cover 
 
 const YOUTUBE_VIDEOS = [
   {
+    "id": "83MiL1Midgw",
+    "title": "【虹】新フォメコン徹底解説！最強人選&理論値ランキング【サカつく2026】",
+    "thumbnail": "https://i.ytimg.com/vi/83MiL1Midgw/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=83MiL1Midgw"
+  },
+  {
     "id": "fkpuoQ6T7no",
     "title": "【完全網羅】最新アップデート情報を総まとめ Ver.3.0【サカつく2027】虹フォメコン8種追加、シナリオモード最新情報、バルセロナ配布、新ガチャラインナップ、新プレースタイル追加など",
     "thumbnail": "https://i.ytimg.com/vi/fkpuoQ6T7no/hqdefault.jpg",
@@ -236,12 +242,6 @@ const YOUTUBE_VIDEOS = [
     "title": "【引く前に見て】限定ポルトガルガチャ徹底解説！ロナウドが超ぶっ壊れ性能【サカつく2026】ヴィティーニャ、セメド、ベイガ",
     "thumbnail": "https://i.ytimg.com/vi/iERcssnuF-A/hqdefault.jpg",
     "url": "https://www.youtube.com/watch?v=iERcssnuF-A"
-  },
-  {
-    "id": "dUVvYpkfBW8",
-    "title": "【完全網羅】最新アップデート情報を総まとめ Ver.2.4【サカつく2026】新フォメコン追加、新サカつくモード最新情報、WPS仕様変更、ポルトガルガチャ、限定特練カード、スカウト選手選抜登録など",
-    "thumbnail": "https://i.ytimg.com/vi/dUVvYpkfBW8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=dUVvYpkfBW8"
   }
 ];
 
@@ -6113,7 +6113,6 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               for (const cand of unusedCandidates) {
                 const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
                 if (!candEligibleA) continue;
-                if (pC.policy === pol && cand.policy !== pol) continue;
 
                 newSquad[slotA.id] = cand;
                 newSquad[slotB.id] = curA;
@@ -6302,7 +6301,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
           for (const candP of unusedCandidates) {
             if (slot.requiredStyle && !checkPlayStyleRequirement(candP, slot.requiredStyle, slot.minLevel)) continue;
             if (!isPosEligible(candP, slot.pos)) continue;
-            if (currentP.policy === pol && candP.policy !== pol) continue;
+            if (candP.policy !== pol) continue;
 
             newSquad[slot.id] = candP;
             const testOverall = calcExactOverall(newSquad);
@@ -6361,7 +6360,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
             for (const cand of unusedCandidates) {
               const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
               if (!candEligibleA) continue;
-              if (pB.policy === pol && cand.policy !== pol) continue;
+              if (cand.policy !== pol) continue;
 
               newSquad[slotA.id] = cand;
               newSquad[slotB.id] = pA;
@@ -6405,6 +6404,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               for (const cand of unusedCandidates) {
                 const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
                 if (!candEligibleA) continue;
+                if (cand.policy !== pol) continue;
 
                 newSquad[slotA.id] = cand;
                 newSquad[slotB.id] = curA;
@@ -6436,7 +6436,12 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
 
       const remaining = players
         .filter(p => !isPlayerUsed(p))
-        .sort((a, b) => getEffVal(b) - getEffVal(a));
+        .sort((a, b) => {
+          const aMatch = a.policy === pol ? 1 : 0;
+          const bMatch = b.policy === pol ? 1 : 0;
+          if (aMatch !== bMatch) return bMatch - aMatch;
+          return getEffVal(b) - getEffVal(a);
+        });
 
       const newBench = {};
       for (let i = 0; i < remaining.length && Object.keys(newBench).length < 12; i++) {
