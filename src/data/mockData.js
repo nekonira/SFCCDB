@@ -4590,8 +4590,8 @@ window.INITIAL_PLAYERS = [].concat(
     policy: 'ポゼッション',
     playStyle: 'オーソドックスGK',
     playStyleLevel: 'Ⅱ',
-    overall: 6946,
-    maxOverall: 15124,
+    overall: 6975,
+    maxOverall: 15212,
     baseStats: { shoot: 940, pass: 1004, dribble: 973, defense: 1380, physical: 1384, speed: 924 },
     detailStats: {
       shoot: { finishing: 282, power: 349, composure: 309 },
@@ -4602,7 +4602,7 @@ window.INITIAL_PLAYERS = [].concat(
       speed: { running: 424, agility: 500 }
     },
     maxEnhanced: {
-      overall: 15124,
+      overall: 15212,
       baseStats: { shoot: 2401, pass: 2609, dribble: 2434, defense: 2985, physical: 2977, speed: 1946 },
       detailStats: {
         shoot: { finishing: 769, power: 836, composure: 796 },
@@ -4622,6 +4622,102 @@ window.INITIAL_PLAYERS = [].concat(
     abilities: [
       { name: '無限のアジリティ', rank: '銀', description: '発動条件：好調　/　スタミナ・敏捷性UP' },
       { name: '強靭な守護神', rank: '銀', description: '発動条件：好調　/　セービング・コンタクトUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p495',
+    name: 'ジャクソン・アーバイン(2026-2027)',
+    readingName: 'じゃくそんあーばいん',
+    category: 'MF',
+    mainPosition: 'DM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: 'オーストラリア',
+    policy: 'ポゼッション',
+    playStyle: 'ハードマーカーDM',
+    playStyleLevel: 'Ⅱ',
+    overall: 6946,
+    maxOverall: 15124,
+    baseStats: { shoot: 1146, pass: 1047, dribble: 1278, defense: 1290, physical: 1440, speed: 809 },
+    detailStats: {
+      shoot: { finishing: 366, power: 405, composure: 375 },
+      pass: { shortPass: 351, longPass: 349, accuracy: 347 },
+      dribble: { breakout: 416, keeping: 434, ballTouch: 428 },
+      defense: { tackle: 433, interception: 432, marking: 425 },
+      physical: { jumping: 504, contact: 456, stamina: 480 },
+      speed: { running: 404, agility: 405 }
+    },
+    maxEnhanced: {
+      overall: 15124,
+      baseStats: { shoot: 2691, pass: 2652, dribble: 2811, defense: 2871, physical: 3009, speed: 1831 },
+      detailStats: {
+        shoot: { finishing: 877, power: 916, composure: 898 },
+        pass: { shortPass: 886, longPass: 884, accuracy: 882 },
+        dribble: { breakout: 927, keeping: 945, ballTouch: 939 },
+        defense: { tackle: 968, interception: 955, marking: 948 },
+        physical: { jumping: 1015, contact: 979, stamina: 1015 },
+        speed: { running: 915, agility: 916 }
+      }
+    },
+    playTendencies: {
+      attack: 0, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: '鋭角的なタックル', rank: '銅', description: '発動エリア：中左中右・後左中右　/　発動条件：タックル時　/　タックル・コンタクト・マークUP' },
+    abilities: [
+      { name: 'ムービングウォール', rank: '銀', description: '発動条件：好調　/　コンタクト・スタミナUP' },
+      { name: 'インターセプター', rank: '銅', description: '発動条件：絶好調　/　パスカット・マークUP' }
+    ],
+    avatarUrl: ''
+  },
+  {
+    id: 'p496',
+    name: '横山夢樹(2026-2027)',
+    readingName: 'よこやまゆめき',
+    category: 'MF',
+    mainPosition: 'AM',
+    subPositions: [],
+    rarity: '☆3',
+    baseRarity: '☆3',
+    nationality: '日本',
+    policy: 'ポゼッション',
+    playStyle: 'アタッカー',
+    playStyleLevel: 'Ⅱ',
+    overall: 6912,
+    maxOverall: 14990,
+    baseStats: { shoot: 1242, pass: 1218, dribble: 1356, defense: 1030, physical: 1244, speed: 936 },
+    detailStats: {
+      shoot: { finishing: 426, power: 380, composure: 436 },
+      pass: { shortPass: 420, longPass: 428, accuracy: 370 },
+      dribble: { breakout: 468, keeping: 433, ballTouch: 455 },
+      defense: { tackle: 293, interception: 375, marking: 362 },
+      physical: { jumping: 431, contact: 392, stamina: 421 },
+      speed: { running: 466, agility: 470 }
+    },
+    maxEnhanced: {
+      overall: 14990,
+      baseStats: { shoot: 2787, pass: 2799, dribble: 2925, defense: 2575, physical: 2813, speed: 1970 },
+      detailStats: {
+        shoot: { finishing: 937, power: 891, composure: 959 },
+        pass: { shortPass: 955, longPass: 951, accuracy: 893 },
+        dribble: { breakout: 991, keeping: 956, ballTouch: 978 },
+        defense: { tackle: 816, interception: 886, marking: 873 },
+        physical: { jumping: 942, contact: 915, stamina: 956 },
+        speed: { running: 977, agility: 993 }
+      }
+    },
+    playTendencies: {
+      attack: 0, defense: 0, dribble: 0, shoot: 0, longShoot: 0,
+      shortPass: 1, longPass: 0, throughPass: 0, cutIn: 0, keep: 0,
+      delay: 0, rushOut: -1, feint: 0, press: 0
+    },
+    skill: { name: '強引な中央突破', rank: '銅', description: '発動エリア：前中・中中　/　発動条件：ドリブル時　/　突破力・キープ力UP' },
+    abilities: [
+      { name: '俊敏なタッチ', rank: '銀', description: '発動条件：絶好調　/　ボールタッチ・敏捷性UP' },
+      { name: 'スピードドリブラー', rank: '銅', description: '発動条件：途中出場　/　突破力・走力UP' }
     ],
     avatarUrl: ''
   }

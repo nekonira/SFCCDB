@@ -1143,7 +1143,9 @@ const PLAYER_IMAGE_MAP = {
   "p491": "RYO_HATSUSE_2026_IMAGE",
   "p492": "ISSAM_JEBALI_2026_IMAGE",
   "p493": "RYOYA_YAMASHITA_2026_IMAGE",
-  "p494": "KOSUKE_NAKAMURA_2026_IMAGE"
+  "p494": "KOSUKE_NAKAMURA_2026_IMAGE",
+  "p495": "JACKSON_IRVINE_2026_IMAGE",
+  "p496": "YUMEKI_YOKOYAMA_2026_IMAGE"
 };
 
 const getPlayerAvatarUrl = (player) => {
@@ -6111,6 +6113,7 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
               for (const cand of unusedCandidates) {
                 const candEligibleA = (!slotA.requiredStyle || checkPlayStyleRequirement(cand, slotA.requiredStyle, slotA.minLevel)) && isPosEligible(cand, slotA.pos);
                 if (!candEligibleA) continue;
+                if (pC.policy === pol && cand.policy !== pol) continue;
 
                 newSquad[slotA.id] = cand;
                 newSquad[slotB.id] = curA;
@@ -6317,11 +6320,11 @@ function TeamBuilderTab({ players, setSelectedPlayer, onGoToDB }) {
         });
 
         targetFmt.slots.forEach(slotA => {
-          let pA = newSquad[slotA.id];
-          if (!pA) return;
+          if (!newSquad[slotA.id]) return;
           targetFmt.slots.forEach(slotB => {
-            if (slotA.id >= slotB.id) return;
-            let pB = newSquad[slotB.id];
+            const pA = newSquad[slotA.id];
+            if (!pA || slotA.id >= slotB.id) return;
+            const pB = newSquad[slotB.id];
             if (!pB) return;
 
             const pAEligibleB = (!slotB.requiredStyle || checkPlayStyleRequirement(pA, slotB.requiredStyle, slotB.minLevel)) && isPosEligible(pA, slotB.pos);
